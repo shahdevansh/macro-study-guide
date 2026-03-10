@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L7: Business Cycles I — IS-MP — MBA 201B</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav"><div class="nav-inner"><a href="index.html" class="nav-brand">📊 MBA 201B</a><div class="nav-links"><a href="lecture1.html">L1</a><a href="lecture2.html">L2</a><a href="lecture3.html">L3</a><a href="lecture4.html">L4</a><a href="lecture5.html">L5</a><a href="lecture6.html">L6</a><a href="lecture7.html" class="active">L7</a><a href="lecture8.html">L8</a><a href="lecture9.html">L9</a><a href="lecture10.html">L10</a><a href="lecture11.html">L11</a><a href="lecture12.html">L12</a><span class="sep">|</span><a href="exam2022.html">2022</a><a href="exam2023.html">2023</a><a href="exam2024.html">2024</a><a href="exam2025.html">2025</a><span class="sep">|</span><a href="formulas.html">📐</a><a href="traps.html">⚠️</a></div></div></nav>
+<div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Lecture 7</div>
+<div class="container">
+  <div class="page-header">
+    <h1>Lecture 7: Business Cycles I — IS-MP Model</h1>
+    <p class="subtitle">IS/MP shifts vs movements, fiscal multiplier, recession definition</p>
+  </div>
+
+  <div class="prerequisites"><h3>🔗 Prerequisites</h3><ul>
+    <li><a href="lecture1.html#gdp-basics">L1: GDP Basics</a> — Y = C + I + G + NX components</li>
+    <li><a href="lecture1.html#interest-rates">L1: Interest Rates</a> — savings-investment equilibrium determines r</li>
+    <li><a href="lecture2.html#fisher">L2: Fisher Equation</a> — real vs nominal rates</li>
+    <li><a href="lecture3.html#open-market">L3: Central Bank Tools</a> — how the Fed sets interest rates</li>
+  </ul></div>
+
+  <div class="objectives"><h3>🎯 Learning Objectives</h3><ul>
+    <li>Define recession using the NBER definition (not the rule of thumb)</li>
+    <li>Distinguish IS shifts from movements along IS</li>
+    <li>Identify what shifts MP and how it affects the economy</li>
+    <li>Calculate the fiscal multiplier and analyze its determinants</li>
+  </ul></div>
+
+  <!-- ======== RECESSION DEF ======== -->
+  <div class="concept-card" id="recession-def">
+    <h3>📉 Recession Definition</h3>
+    <p>A recession is <strong>a period after a peak and before a trough</strong> of economic activity.</p>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> Economic activity is like a roller coaster. The peak is the top of the hill; the trough is the bottom of the valley. A recession is the downhill ride from peak to trough. It's NOT defined by a specific speed of decline ("two negative quarters") — it's the direction and shape of the whole ride.
+    </div>
+
+    <div class="warning-box"><div class="label">⚠️ Common Trap</div>
+      "Two consecutive quarters of negative growth" is a common RULE OF THUMB but NOT the official definition. The NBER definition is peak-to-trough. The exam will have "two consecutive quarters" as a wrong answer — don't pick it!
+    </div>
+
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Selecting "two consecutive quarters of negative growth" (rule of thumb, not definition)<br>
+      ❌ Selecting "period after a TROUGH and before a PEAK" (that's an EXPANSION, the opposite!)<br>
+      ❌ Confusing the direction: peak → trough is recession; trough → peak is expansion
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture1.html#gdp-basics">GDP Basics (L1)</a>
+      <a href="lecture3.html#yield-curve">Yield Curve (L3)</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture7.html#is-shifts">IS-MP Analysis</a>
+      <a href="lecture8.html#dynamics">AD-IA-LR Dynamics (L8)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2025.html#q3">2025 Q3: Recession definition</a>
+    </div>
+  </div>
+
+  <!-- ======== IS SHIFTS ======== -->
+  <div class="concept-card" id="is-shifts">
+    <h3>📊 IS-MP: Shifts vs Movements</h3>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> The IS curve is like a menu of (Y, r) combinations where goods markets are in equilibrium. A shift of IS is like changing the menu entirely (new policy, new confidence). A movement along IS is like picking a different item on the existing menu (the Fed changes r, and Y responds along the current IS).
+    </div>
+
+    <table>
+      <tr><th>Event</th><th>IS Effect</th><th>Result (r, Y)</th></tr>
+      <tr><td>Tax cut / ↑G / ↑Confidence</td><td>IS shifts RIGHT</td><td>r↑, Y↑</td></tr>
+      <tr><td>Tax increase / ↓G / ↓Confidence</td><td>IS shifts LEFT</td><td>r↓, Y↓</td></tr>
+      <tr><td>Fed lowers target rate</td><td>MP shifts DOWN</td><td>r↓, Y↑</td></tr>
+      <tr><td>Fed raises target rate</td><td>MP shifts UP</td><td>r↑, Y↓</td></tr>
+    </table>
+
+    <div class="why-matters">
+      <strong>Why this matters:</strong> IS-MP is THE workhorse model for analyzing short-run macroeconomic policy. Almost every exam question about fiscal/monetary policy starts here. Getting shifts vs movements right is worth multiple questions every year.
+    </div>
+
+    <div class="warning-box"><div class="label">⚠️ CRITICAL TRAP: Shift vs Movement</div>
+      "Lower rates → higher investment" is a <strong>MOVEMENT ALONG IS</strong>, NOT a shift of IS!<br>
+      IS shifts come from changes in C, G, T, NX, or confidence at ANY given rate.<br>
+      Inflation does NOT shift IS. MP shifts when the Fed changes its reaction function.<br><br>
+      <strong>Memory aid:</strong> IS shifts = changes in SPENDING plans. MP shifts = changes in FED policy. Rate changes from MP → movements along IS.
+    </div>
+
+    <div class="example-box"><div class="label">📝 Step-by-Step: Analyzing an IS-MP Problem</div>
+      1. Identify the shock: Is it fiscal (IS) or monetary (MP)?<br>
+      2. Which direction does the curve shift? (Right = expansionary, Left = contractionary)<br>
+      3. Find new equilibrium: Where do the shifted curves intersect?<br>
+      4. Report changes in BOTH r and Y<br>
+      5. For open economy: also trace through exchange rate effects (→ L9)
+    </div>
+
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Saying "lower interest rates shift IS right" — that's a MOVEMENT along IS caused by MP shifting<br>
+      ❌ Saying "inflation shifts IS" — inflation affects MP (Fed reaction), not IS<br>
+      ❌ Forgetting that tax cuts and spending increases BOTH shift IS right<br>
+      ❌ Mixing up the direction of r and Y changes after IS vs MP shifts
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture1.html#gdp-basics">GDP Components (L1)</a>
+      <a href="lecture1.html#interest-rates">Interest Rates (L1)</a>
+      <a href="lecture3.html#open-market">Central Bank Tools (L3)</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture8.html#dynamics">AD-IA-LR Model (L8)</a>
+      <a href="lecture9.html#policy-table">Open Economy Policy (L9)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2025.html#q10">2025 Q10: Shifts vs movements</a>
+      <a href="exam2025.html#q14">2025 Q14: Tax cut in IS-MP</a>
+      <a href="exam2024.html#q2">2024 Q2: Tax/IS-MP</a>
+      <a href="exam2024.html#q8">2024 Q8: Fed lowers rates</a>
+      <a href="exam2023.html#q5">2023 Q5: NOT correct</a>
+      <a href="exam2022.html#q19">2022 Q19: Fiscal contraction</a>
+    </div>
+  </div>
+
+  <!-- ======== MP SHIFTS ======== -->
+  <div class="concept-card" id="mp-shifts">
+    <h3>🏦 MP Curve Shifts</h3>
+    <p>MP shifts when the <strong>Fed changes its target rate for ALL levels of output</strong>:</p>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> The MP curve is the Fed's "rule book" — for every level of GDP, it says what interest rate the Fed will set. When the Fed decides to be more dovish (lower rates everywhere), the whole rule book shifts down. When it gets hawkish, the whole book shifts up. An individual rate cut in response to a recession is movement ALONG MP, not a shift of it.
+    </div>
+
+    <ul>
+      <li>Dovish Fed → MP shifts DOWN → lower r, higher Y</li>
+      <li>Hawkish Fed → MP shifts UP → higher r, lower Y</li>
+    </ul>
+    <p>"Fed thinks rates should be lower" → MP shifts right/down → AD also shifts right.</p>
+
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Confusing MP shift with movement along MP (shift = change in Fed's rule; movement = Fed responding to inflation per its existing rule)<br>
+      ❌ Forgetting that MP shifts also shift AD in the same direction<br>
+      ❌ Thinking inflation shifts MP (inflation causes movement ALONG MP via the Fed's reaction function)
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture3.html#open-market">Central Bank Tools (L3)</a>
+      <a href="lecture3.html#qe">QE/QT (L3)</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture8.html#dynamics">AD Curve & AD-IA-LR (L8)</a>
+      <a href="lecture9.html#monetary-open">Open Economy Monetary Policy (L9)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2025.html#q10">2025 Q10: Shifts vs movements</a>
+      <a href="exam2024.html#q8">2024 Q8: Fed lowers rates</a>
+    </div>
+  </div>
+
+  <!-- ======== MULTIPLIER ======== -->
+  <div class="concept-card" id="multiplier">
+    <h3>✖️ Fiscal Multiplier</h3>
+    <div class="formula-box"><span class="label">Multiplier Formula</span>Multiplier = 1 / (1 − MPC)
+<br>ΔY = Multiplier × ΔG</div>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> Government spends $100 on a bridge. The construction workers earn $100 and spend 40% ($40) at restaurants. Restaurant workers earn $40 and spend 40% ($16) at shops. Shops spend $6.40... Each round, 40% recirculates. Total impact: $100 × 1/(1−0.4) = $167. The initial spending "multiplies" through the economy.
+    </div>
+
+    <div class="example-box"><div class="label">📝 Worked Example (2025 Q6)</div>
+      MPC = 0.4, ΔG = $12M.<br>
+      Multiplier = 1/(1−0.4) = 1/0.6 = 5/3 ≈ 1.667<br>
+      ΔY = 12 × 5/3 = <strong>$20M</strong>
+    </div>
+    <div class="example-box"><div class="label">📝 Simple Multiplier (2023 Q1)</div>
+      ΔG = $10K per capita, ΔY = $11K per capita.<br>
+      Multiplier = 11000/10000 = <strong>1.1</strong>
+    </div>
+
+    <div class="why-matters">
+      <strong>Why this matters:</strong> The multiplier determines whether government spending is "worth it." A multiplier > 1 means $1 of government spending creates more than $1 of GDP. But beware — even with multiplier > 1, debt-to-GDP can still rise (see the trap below). This is a critical distinction for policy debates.
+    </div>
+
+    <h4 style="margin-top:1rem;">Multiplier Facts:</h4>
+    <ul>
+      <li>✅ Higher during recessions (slack in economy)</li>
+      <li>✅ Higher when MPC is high</li>
+      <li>✅ Higher when CB has exhausted tools (can't offset)</li>
+      <li>✅ Higher in developed countries (not developing)</li>
+      <li>❌ Multiplier > 1 does NOT mean spending lowers debt-to-GDP (110/511 > 100/500)</li>
+    </ul>
+
+    <div class="warning-box"><div class="label">⚠️ The Debt-to-GDP Trap</div>
+      Even with multiplier > 1, debt-to-GDP can still RISE:<br>
+      Before: Debt=100, GDP=500 → 20%. Spend 10 extra, mult=1.1 → Y rises 11.<br>
+      After: Debt=110, GDP=511 → 21.5% > 20%. Debt-to-GDP INCREASED!<br>
+      <strong>Both numerator AND denominator grew, but numerator grew faster.</strong>
+    </div>
+
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Using wrong formula: it's 1/(1−MPC), NOT 1/MPC<br>
+      ❌ Claiming multiplier > 1 proves spending pays for itself in debt-to-GDP terms<br>
+      ❌ Forgetting that the multiplier assumes constant interest rates (IS-MP context)<br>
+      ❌ Not knowing that multiplier is higher in recessions and when monetary policy is at ZLB
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture1.html#gdp-basics">GDP Components (L1)</a>
+      <a href="lecture7.html#is-shifts">IS Shifts</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture8.html#dynamics">AD-IA-LR — Demand Shocks (L8)</a>
+      <a href="lecture10.html#policy-debates">Debt Policy Debates (L10)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2025.html#q6">2025 Q6: Multiplier calculation</a>
+      <a href="exam2024.html#q22">2024 Q22: Multiplier facts</a>
+      <a href="exam2023.html#q1">2023 Q1: Simple multiplier</a>
+    </div>
+  </div>
+</div>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0})">↑</button>
+<script>window.addEventListener('scroll',()=>{const p=document.documentElement.scrollTop/(document.documentElement.scrollHeight-window.innerHeight)*100;document.getElementById('progressBar').style.width=p+'%';document.getElementById('backToTop').classList.toggle('show',window.scrollY>300);});</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="analytics-events.js"></script>
+</body></html>

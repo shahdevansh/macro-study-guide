@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final 2023 — MBA 201B Macro Study Guide</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">📊 MBA 201B</a>
+    <div class="nav-links">
+      <a href="lecture1.html">L1</a><a href="lecture2.html">L2</a><a href="lecture3.html">L3</a>
+      <a href="lecture4.html">L4</a><a href="lecture5.html">L5</a><a href="lecture6.html">L6</a>
+      <a href="lecture7.html">L7</a><a href="lecture8.html">L8</a><a href="lecture9.html">L9</a>
+      <a href="lecture10.html">L10</a><a href="lecture11.html">L11</a><a href="lecture12.html">L12</a>
+      <span class="sep">|</span>
+      <a href="exam2022.html">2022</a><a href="exam2023.html" class="active">2023</a>
+      <a href="exam2024.html">2024</a><a href="exam2025.html">2025</a>
+      <span class="sep">|</span>
+      <a href="formulas.html">📐</a><a href="traps.html">⚠️</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <h1>Final Exam 2023</h1>
+    <p class="subtitle">19 questions — test yourself on the full course</p>
+    <div class="badge">Interactive Quiz</div>
+  </div>
+
+  <div class="score-bar" id="scoreBar">
+    <div><span class="score" id="scoreNum">0</span><span class="total"> / 19 correct</span></div>
+    <div class="progress-fill"><div class="progress-fill-inner" id="scoreFill" style="width:0%"></div></div>
+    <button class="reset-btn" onclick="resetQuiz()">↻ Reset</button>
+  </div>
+
+  <div id="quizContainer"></div>
+
+  <div class="review-summary" id="reviewSummary" style="display:none">
+    <h3>📋 Results Summary</h3>
+    <p style="color:var(--text-muted);margin-bottom:1rem" id="reviewSubtitle"></p>
+    <div id="reviewList"></div>
+  </div>
+</div>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0})">↑</button>
+
+<script>
+const questions = [
+  {id:1, text:"US increases military spending by $10K per capita, output increases by $11K. Fiscal multiplier?", type:"one",
+    options:[{label:"A",text:"0.9"},{label:"B",text:"1.1"},{label:"C",text:"$1,000"},{label:"D",text:"0.1"}],
+    correct:["B"], explanation:"Multiplier = ΔY/ΔG = 11,000/10,000 = 1.1. The multiplier is a ratio, not a dollar amount.", concept:"IS-MP — Multiplier", conceptLink:"lecture7.html#multiplier"},
+  {id:2, text:"According to the Quantity Theory of Money (QTM)...", type:"one",
+    options:[{label:"A",text:"Money velocity is constant."},{label:"B",text:"Money growth causes deflation."},{label:"C",text:"Nominal GDP grows at money growth rate."},{label:"D",text:"Inflation increases with money supply growth rate."}],
+    correct:["D"], explanation:"QTM: π = g_M + g_V − g_Y. Inflation increases as money supply growth rate increases (holding velocity growth and output growth constant).", concept:"Inflation — QTM", conceptLink:"lecture2.html#qtm"},
+  {id:3, text:"ECB raises rates, Swiss National Bank doesn't. Effect on Swiss output and rates?", type:"one",
+    options:[{label:"A",text:"Decrease in both"},{label:"B",text:"Increase output, decrease rates"},{label:"C",text:"Increase in both"},{label:"D",text:"Decrease output, increase rates"}],
+    correct:["C"], explanation:"Higher r* in eurozone → Swiss franc depreciates (IRP) → Swiss NX increases → IS shifts right → both output and domestic rates increase.", concept:"Open Economy — Foreign Rate Changes", conceptLink:"lecture9.html#monetary-open"},
+  {id:4, text:"Fiscal vs monetary policy in a small open economy. Which combinations are effective?", type:"two",
+    options:[{label:"A",text:"Fiscal under flexible exchange rate"},{label:"B",text:"Monetary under fixed exchange rate"},{label:"C",text:"Fiscal under fixed exchange rate"},{label:"D",text:"Monetary under flexible exchange rate"}],
+    correct:["C","D"], explanation:"Fiscal is effective under FIXED rates (no exchange rate offset). Monetary is effective under FLEXIBLE rates (exchange rate amplifies). This is the Mundell-Fleming result.", concept:"Open Economy — Policy Table", conceptLink:"lecture9.html#policy-table"},
+  {id:5, text:"Which IS-MP / AD-IA-LR statement is NOT correct?", type:"one",
+    options:[{label:"A",text:"New dovish CB head → AD shifts right"},{label:"B",text:"Cut military spending → IS left"},{label:"C",text:"Lower rates → higher investment → IS shifts right"},{label:"D",text:"Inflation changes → MP shifts"}],
+    correct:["C"], explanation:"Lower rates leading to higher investment is a movement ALONG the IS curve, not a shift. The IS curve shows the relationship between r and Y — moving along it means r changes and Y responds.", concept:"IS-MP — Shifts vs Movements", conceptLink:"lecture7.html#is-shifts"},
+  {id:6, text:"Panama (pegged to USD). Fed raises r*. Impact on Panama?", type:"one",
+    options:[{label:"A",text:"Dollar appreciates vs Panama → NX up → boom"},{label:"B",text:"Dollar depreciates → NX down → recession"},{label:"C",text:"Panama must raise r → recession"},{label:"D",text:"Panama lowers r → boom"}],
+    correct:["C"], explanation:"Fixed exchange rate → Panama must match the US rate increase to maintain the peg → higher domestic rates → lower investment → recession.", concept:"Open Economy — Fixed Rate", conceptLink:"lecture9.html#fixed-rate"},
+  {id:7, text:"Italy 1973: early retirement policy for women. Effect on employment and wages?", type:"one",
+    options:[{label:"A",text:"Employment up, wages down"},{label:"B",text:"Employment down, wages up"},{label:"C",text:"Both up"},{label:"D",text:"Both down"}],
+    correct:["B"], explanation:"Early retirement → labor supply shifts left (fewer workers available) → employment falls, but wages rise due to scarcity.", concept:"Labor — Supply Shifts", conceptLink:"lecture5.html#labor-supply"},
+  {id:8, text:"High dispersion of MPK (marginal product of capital) across firms indicates...", type:"two",
+    options:[{label:"A",text:"Low misallocation"},{label:"B",text:"High misallocation"},{label:"C",text:"Efficient capital markets"},{label:"D",text:"Inefficient capital markets"}],
+    correct:["B","D"], explanation:"If MPK varies widely across firms, capital is not flowing to its most productive uses. This indicates high misallocation and inefficient capital markets.", concept:"Growth — Capital Misallocation", conceptLink:"lecture4.html#misallocation"},
+  {id:9, text:"COVID: consumption/investment fall, potential output decreases permanently. AD-IA-LR inflation outcome?", type:"two",
+    options:[{label:"A",text:"Inflation increases if AD shock < LR shock"},{label:"B",text:"Inflation decreases if AD shock < LR shock"},{label:"C",text:"Inflation increases if AD shock > LR shock"},{label:"D",text:"Inflation decreases if AD shock > LR shock"}],
+    correct:["A","D"], explanation:"If AD falls LESS than LR shifts left → output ends up ABOVE new potential → inflation rises. If AD falls MORE than LR shifts → output BELOW new potential → inflation falls.", concept:"AD-IA-LR — Supply & Demand Shocks", conceptLink:"lecture8.html#dynamics"},
+  {id:10, text:"Government builds railway reducing migration costs. Effects?", type:"two",
+    options:[{label:"A",text:"Increase frictional unemployment"},{label:"B",text:"Decrease frictional unemployment"},{label:"C",text:"Increase labor supply and decrease wages in isolated regions"},{label:"D",text:"Increase labor supply and increase wages in isolated regions"}],
+    correct:["B","C"], explanation:"Railway → better worker mobility → faster job matching → less frictional unemployment. Workers flow into previously isolated regions → labor supply increases there → wages decrease.", concept:"Labor — Frictional Unemployment", conceptLink:"lecture5.html#unemployment-types"},
+  {id:11, text:"US increases taxes (for debt sustainability, no change in G). IS-MP and AD-IA-LR?", type:"one",
+    options:[{label:"A",text:"IS right → higher output/rates, AD right → higher output, no inflation response"},{label:"B",text:"IS right → higher output/rates, AD right → higher inflation"},{label:"C",text:"IS left → lower output/rates, AD left → lower output, lower inflation"},{label:"D",text:"IS left → lower output/rates, AD left → lower output, no inflation response in very short run"}],
+    correct:["D"], explanation:"Tax increase → IS shifts left → lower Y, lower r. AD shifts left. In the very short run, inflation is sticky (IA doesn't move immediately), so no inflation response yet.", concept:"AD-IA-LR — Tax Increase", conceptLink:"lecture8.html#dynamics"},
+  {id:12, text:"High unexpected inflation favors...", type:"one",
+    options:[{label:"A",text:"Lenders over borrowers"},{label:"B",text:"Borrowers over lenders"},{label:"C",text:"Both equally"},{label:"D",text:"Neither"}],
+    correct:["B"], explanation:"Unexpected inflation erodes the real value of debt. Borrowers repay in dollars that are worth less → they benefit at lenders' expense.", concept:"Inflation — Costs", conceptLink:"lecture2.html#inflation-costs"},
+  {id:13, text:"Cars share 0.9, Pens share 0.1. Overall inflation 3%, cars up 5%. What's the pen price change?", type:"one",
+    options:[{label:"A",text:"+1%"},{label:"B",text:"+3%"},{label:"C",text:"-2%"},{label:"D",text:"-15%"}],
+    correct:["D"], explanation:"0.03 = 0.9(0.05) + 0.1(x) → 0.03 = 0.045 + 0.1x → 0.1x = −0.015 → x = −0.15 = −15%.", concept:"GDP — Price Index", conceptLink:"lecture1.html#price-index"},
+  {id:14, text:"Higher SCC (Social Cost of Carbon) is estimated. EU should...", type:"two",
+    options:[{label:"A",text:"Increase permits"},{label:"B",text:"Increase CBAM tariff"},{label:"C",text:"Decrease permits"},{label:"D",text:"Shift up marginal abatement curve"}],
+    correct:["B","C"], explanation:"Higher SCC means carbon damage is worse than thought → tighter cap (fewer permits) and higher border tariff (CBAM) to prevent leakage.", concept:"Climate — SCC Policy", conceptLink:"lecture12.html#scc"},
+  {id:15, text:"A tariff on imported goods...", type:"one",
+    options:[{label:"A",text:"Favors consumers and producers"},{label:"B",text:"Can generate welfare gains for the imposing country"},{label:"C",text:"Harms consumers and producers"},{label:"D",text:"Favors consumers, harms producers"}],
+    correct:["B"], explanation:"A large economy can gain from tariffs through the terms-of-trade effect — pushing down the world price. This gain can exceed the deadweight loss.", concept:"Trade — Tariff Effects", conceptLink:"lecture11.html#tariff-effects"},
+  {id:16, text:"What doesn't count for 2021 US GDP?", type:"one",
+    options:[{label:"A",text:"Julie buys Florida oranges in 2021"},{label:"B",text:"Julie buys a house built in 2021"},{label:"C",text:"Julie buys a house built in 2019 in 2021"},{label:"D",text:"Julie produces unsold cakes in 2021"}],
+    correct:["C"], explanation:"GDP measures production in the current year. A house built in 2019 was already counted in 2019 GDP. The 2021 transaction is just a transfer of an existing asset.", concept:"GDP — What Counts", conceptLink:"lecture1.html#gdp-basics"},
+  {id:17, text:"New tech → firms invest, consumers anticipate boom and consume more. Real interest rate?", type:"one",
+    options:[{label:"A",text:"Decreases"},{label:"B",text:"Increases"},{label:"C",text:"Ambiguous"},{label:"D",text:"Not enough info"}],
+    correct:["B"], explanation:"Investment demand shifts right (firms want to invest more). Savings supply shifts left (consumers save less, consume more). Both push the real interest rate UP.", concept:"GDP — Savings-Investment", conceptLink:"lecture1.html#interest-rates"},
+  {id:18, text:"According to the Fisher equation...", type:"one",
+    options:[{label:"A",text:"Higher inflation increases real rate"},{label:"B",text:"Lower inflation decreases real rate"},{label:"C",text:"Higher inflation decreases real rate"},{label:"D",text:"Nominal = real rate"}],
+    correct:["C"], explanation:"Fisher equation: r = i − π. For a given nominal rate i, higher inflation π means lower real rate r.", concept:"Inflation — Fisher Equation", conceptLink:"lecture2.html#fisher"},
+  {id:19, text:"Which CANNOT explain the rising college wage premium?", type:"one",
+    options:[{label:"A",text:"Higher immigration of low-skilled workers"},{label:"B",text:"Technology complementary to high-skilled workers"},{label:"C",text:"Higher minimum wages"},{label:"D",text:"Higher international manufacturing competition"}],
+    correct:["C"], explanation:"Higher minimum wages compress the wage distribution (raise the bottom), which would DECREASE the premium, not increase it. All other options increase relative demand for/decrease supply of college-educated workers.", concept:"Labor — College Wage Premium", conceptLink:"lecture6.html#college-premium"}
+];
+
+let score = 0, answered = 0, results = [];
+const container = document.getElementById('quizContainer');
+
+function renderQuiz() {
+  container.innerHTML = '';
+  questions.forEach(q => {
+    const div = document.createElement('div');
+    div.className = 'question-card';
+    div.id = 'q' + q.id;
+    div.innerHTML = `
+      <div class="q-header">
+        <div class="q-num">${q.id}</div>
+        <span class="q-type">${q.type === 'one' ? 'Select one' : 'Select two'}</span>
+      </div>
+      <div class="q-text">${q.text}</div>
+      <div class="options" data-qid="${q.id}">
+        ${q.options.map(o => `<button class="option-btn" data-label="${o.label}" onclick="handleOption(${q.id},'${o.label}',this)">${o.label}. ${o.text}</button>`).join('')}
+      </div>
+      ${q.type === 'two' ? `<button class="submit-two-btn" id="submit-${q.id}" style="display:none" disabled onclick="submitTwo(${q.id})">Submit Answer</button>` : ''}
+      <div class="explanation" id="exp-${q.id}"></div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+const selections = {};
+function handleOption(qid, label, btn) {
+  const q = questions.find(x => x.id === qid);
+  const card = document.getElementById('q' + qid);
+  if (card.classList.contains('correct') || card.classList.contains('incorrect')) return;
+  if (q.type === 'one') { checkAnswer(qid, [label]); }
+  else {
+    if (!selections[qid]) selections[qid] = [];
+    const idx = selections[qid].indexOf(label);
+    if (idx > -1) { selections[qid].splice(idx, 1); btn.classList.remove('selected'); }
+    else { if (selections[qid].length < 2) { selections[qid].push(label); btn.classList.add('selected'); } }
+    const submitBtn = document.getElementById('submit-' + qid);
+    submitBtn.style.display = selections[qid].length > 0 ? 'inline-block' : 'none';
+    submitBtn.disabled = selections[qid].length !== 2;
+  }
+}
+function submitTwo(qid) { checkAnswer(qid, selections[qid]); }
+
+function checkAnswer(qid, chosen) {
+  const q = questions.find(x => x.id === qid);
+  const card = document.getElementById('q' + qid);
+  const isCorrect = chosen.length === q.correct.length && chosen.every(c => q.correct.includes(c));
+  card.querySelectorAll('.option-btn').forEach(btn => {
+    btn.classList.add('disabled');
+    const lbl = btn.dataset.label;
+    if (q.correct.includes(lbl)) btn.classList.add('correct-answer');
+    else if (chosen.includes(lbl)) btn.classList.add('wrong-answer');
+  });
+  const submitBtn = document.getElementById('submit-' + qid);
+  if (submitBtn) submitBtn.style.display = 'none';
+  card.classList.add(isCorrect ? 'correct' : 'incorrect');
+  if (isCorrect) score++;
+  answered++;
+  results.push({id: qid, correct: isCorrect, concept: q.concept, conceptLink: q.conceptLink});
+  const exp = document.getElementById('exp-' + qid);
+  exp.innerHTML = `
+    <div class="result ${isCorrect ? 'pass' : 'fail'}">${isCorrect ? '✅ Correct!' : '❌ Incorrect — Answer: ' + q.correct.join(', ')}</div>
+    <div class="exp-text">${q.explanation}</div>
+    <a class="concept-link" href="${q.conceptLink}">📖 ${q.concept}</a>
+  `;
+  exp.classList.add('show');
+  updateScore();
+  if (answered === questions.length) showSummary();
+}
+
+function updateScore() {
+  document.getElementById('scoreNum').textContent = score;
+  document.getElementById('scoreFill').style.width = (answered / questions.length * 100) + '%';
+}
+
+function showSummary() {
+  const summary = document.getElementById('reviewSummary');
+  summary.style.display = 'block';
+  document.getElementById('reviewSubtitle').textContent = `You scored ${score} / ${questions.length} (${Math.round(score/questions.length*100)}%)`;
+  const missed = results.filter(r => !r.correct);
+  const list = document.getElementById('reviewList');
+  if (missed.length === 0) {
+    list.innerHTML = '<p style="color:var(--green);font-weight:600">🎉 Perfect score! You nailed every question.</p>';
+  } else {
+    list.innerHTML = missed.map(m => `<div class="review-item"><span style="color:var(--red)">Q${m.id} — ${m.concept}</span><a href="${m.conceptLink}">Review →</a></div>`).join('');
+  }
+}
+
+function resetQuiz() {
+  score = 0; answered = 0; results = [];
+  Object.keys(selections).forEach(k => delete selections[k]);
+  document.getElementById('reviewSummary').style.display = 'none';
+  updateScore(); renderQuiz(); window.scrollTo({top: 0});
+}
+
+renderQuiz();
+window.addEventListener('scroll', () => {
+  const p = document.documentElement.scrollTop / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('progressBar').style.width = p + '%';
+  document.getElementById('backToTop').classList.toggle('show', window.scrollY > 300);
+});
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="analytics-events.js"></script>
+</body>
+</html>

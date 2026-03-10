@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L3: Central Banks & Monetary Policy — MBA 201B</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav"><div class="nav-inner"><a href="index.html" class="nav-brand">📊 MBA 201B</a><div class="nav-links"><a href="lecture1.html">L1</a><a href="lecture2.html">L2</a><a href="lecture3.html" class="active">L3</a><a href="lecture4.html">L4</a><a href="lecture5.html">L5</a><a href="lecture6.html">L6</a><a href="lecture7.html">L7</a><a href="lecture8.html">L8</a><a href="lecture9.html">L9</a><a href="lecture10.html">L10</a><a href="lecture11.html">L11</a><a href="lecture12.html">L12</a><span class="sep">|</span><a href="exam2022.html">2022</a><a href="exam2023.html">2023</a><a href="exam2024.html">2024</a><a href="exam2025.html">2025</a><span class="sep">|</span><a href="formulas.html">📐</a><a href="traps.html">⚠️</a></div></div></nav>
+<div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Lecture 3</div>
+<div class="container">
+  <div class="page-header">
+    <h1>Lecture 3: Central Banks & Monetary Policy</h1>
+    <p class="subtitle">QE, QT, yield curve, open market operations, and currency tools</p>
+  </div>
+
+  <div class="prerequisites"><h3>🔗 Prerequisites</h3><ul>
+    <li><a href="lecture2.html#qtm">L2: Quantity Theory of Money</a> — how money supply affects prices</li>
+    <li><a href="lecture2.html#fisher">L2: Fisher Equation</a> — real vs nominal interest rates</li>
+    <li><a href="lecture1.html#interest-rates">L1: Interest Rates</a> — savings-investment equilibrium</li>
+  </ul></div>
+
+  <div class="objectives"><h3>🎯 Learning Objectives</h3><ul>
+    <li>Explain how the Fed sets interest rates via open market operations</li>
+    <li>Distinguish QE from QT and their mechanisms</li>
+    <li>Understand yield curve dynamics and banking implications</li>
+    <li>Know how central banks manage currency value</li>
+  </ul></div>
+
+  <!-- ======== OPEN MARKET OPS ======== -->
+  <div class="concept-card" id="open-market">
+    <h3>🏦 Open Market Operations</h3>
+    <p>The Fed targets the Federal Funds Rate through buying/selling securities:</p>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> The Fed is like a whale in a swimming pool. When it buys bonds (jumps in), the pool (money supply) gets fuller and the "price of borrowing" (interest rate) drops because there's more money sloshing around. When it sells bonds (climbs out), money drains away and rates rise.
+    </div>
+
+    <table>
+      <tr><th>Action</th><th>Effect on Money Supply</th><th>Effect on Rates</th></tr>
+      <tr><td>Buy securities from banks</td><td>↑ (expansionary)</td><td>↓</td></tr>
+      <tr><td>Sell securities to banks</td><td>↓ (contractionary)</td><td>↑</td></tr>
+      <tr><td>Increase reserve requirements</td><td>↓</td><td>↑</td></tr>
+      <tr><td>Increase interest on reserves</td><td>↓ lending</td><td>↑</td></tr>
+    </table>
+
+    <div class="why-matters">
+      <strong>Why this matters:</strong> Open market operations are the Fed's primary tool for controlling short-term rates in normal times. Understanding this mechanism is essential for grasping how monetary policy works — and why QE was needed when conventional tools hit the zero lower bound.
+    </div>
+
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Confusing buying/selling direction: Fed BUYS = expansionary (gives money, takes bonds)<br>
+      ❌ Thinking the Fed directly sets market interest rates (it targets them via supply/demand for reserves)<br>
+      ❌ Mixing up open market operations (short-term) with QE (long-term assets)
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture2.html#qtm">QTM (L2)</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture3.html#qe">QE</a>
+      <a href="lecture7.html#mp-shifts">MP Curve (L7)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2022.html#q10">2022 Q10: Open market operations</a>
+    </div>
+  </div>
+
+  <!-- ======== QE ======== -->
+  <div class="concept-card" id="qe">
+    <h3>📈 Quantitative Easing (QE)</h3>
+    <p>Used when short-term rates hit the zero lower bound (ZLB). Fed buys <strong>long-term assets</strong> (Treasury bonds, MBS).</p>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> Normally, the Fed controls the economy by adjusting the thermostat (short-term rates). But what if the thermostat is already at its lowest setting and the room is still too cold? QE is like opening a furnace vent directly — the Fed buys long-term bonds to pump warmth (money) into the economy through a different channel.
+    </div>
+
+    <ul>
+      <li>✅ Lowers <strong>long-term</strong> interest rates</li>
+      <li>✅ Increases bank reserves → bank lending ability</li>
+      <li>❌ Does NOT fight rising inflation (it's for deflation/ZLB)</li>
+      <li>❌ Does NOT avoid ZLB (it's used BECAUSE of ZLB)</li>
+    </ul>
+
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Saying QE "avoids" the zero lower bound — QE is the response TO the ZLB<br>
+      ❌ Thinking QE is for fighting inflation — it's expansionary, for fighting deflation/recession<br>
+      ❌ Confusing QE with regular open market operations (QE targets LONG-term assets)
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture3.html#open-market">Open Market Operations</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture3.html#qt">QT</a>
+      <a href="lecture7.html#mp-shifts">MP Curve Shifts (L7)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2024.html#q20">2024 Q20: QE mechanics</a>
+    </div>
+  </div>
+
+  <!-- ======== QT ======== -->
+  <div class="concept-card" id="qt">
+    <h3>📉 Quantitative Tightening (QT)</h3>
+    <p>The reverse of QE — Fed <strong>sells long-term assets</strong> (MBS, Treasury bonds) or lets them mature.</p>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> If QE was the Fed opening the furnace vents to warm the room, QT is closing them back up. The Fed sells its stockpile of long-term bonds, sucking money out of the banking system and pushing long-term rates back up. It's the "unwinding" phase.
+    </div>
+
+    <ul>
+      <li>Withdraws reserves from banking system</li>
+      <li>Raises <strong>long-term</strong> interest rates</li>
+      <li>Targets MBS and long-term Treasuries — <strong>NOT T-Bills</strong></li>
+    </ul>
+    <div class="warning-box"><div class="label">⚠️ Key Trap</div>
+      QT does NOT work through "selling 3-Month T-Bills" or "raising short-term rates." It targets <strong>long-term assets</strong> (MBS, bonds). The exam will try to trick you with answer choices mentioning T-Bills.
+    </div>
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Selecting any answer mentioning "T-Bills" or "short-term" assets for QT<br>
+      ❌ Confusing QT with raising the Federal Funds Rate (different mechanisms)<br>
+      ❌ Forgetting that selling MBS depresses their price, weakening balance sheets of holders
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture3.html#qe">QE</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture7.html#mp-shifts">MP Curve Shifts (L7)</a>
+      <a href="lecture8.html#dynamics">AD-IA-LR Dynamics (L8)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2025.html#q8">2025 Q8: QT mechanics</a>
+    </div>
+  </div>
+
+  <!-- ======== YIELD CURVE ======== -->
+  <div class="concept-card" id="yield-curve">
+    <h3>📊 Yield Curve</h3>
+    <p>Normal: long rates > short rates. Inverted: short > long.</p>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> Banks are like "rate arbitrageurs" — they borrow short (savings accounts, overnight funds) and lend long (mortgages, business loans). Normally, long rates are higher, so banks make a nice spread. An inverted yield curve flips this: they borrow expensive and lend cheap. It's like a store buying inventory for more than they sell it for — eventually, they stop buying (lending).
+    </div>
+
+    <p><strong>Inverted yield curve hurts banks</strong>: Banks borrow short-term (expensive) and lend long-term (cheap) → reduced capital → less lending → lower investment → lower output.</p>
+
+    <div class="why-matters">
+      <strong>Why this matters:</strong> An inverted yield curve has preceded every US recession since 1970. It's the market's "recession alarm." Understanding WHY it's predictive (bank lending channel) is key.
+    </div>
+
+    <div class="tip-box"><div class="label">🔑 Exam Tip</div>
+      The mechanism: inverted curve → banks' net interest margin shrinks → reduced bank capital → less lending → less investment → recession signal. Know the CHAIN of causation.
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture1.html#interest-rates">Interest Rates (L1)</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture7.html#recession-def">Recession Definition (L7)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2024.html#q6">2024 Q6: Yield curve</a>
+    </div>
+  </div>
+
+  <!-- ======== CURRENCY TOOLS ======== -->
+  <div class="concept-card" id="currency-tools">
+    <h3>💱 Currency Value Management</h3>
+    <p>Central banks can increase their currency's value through:</p>
+    <ol>
+      <li><strong>Use foreign reserves to buy own currency</strong> → increases demand for domestic currency</li>
+      <li><strong>Raise interest rates</strong> → makes domestic assets attractive → capital inflows → appreciation (IRP)</li>
+    </ol>
+    <p><strong>Both work</strong> — the answer is "Both" when asked.</p>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> Making your currency stronger is like making your stock more valuable. You can either buy back shares (use reserves to buy your own currency) or make the company more attractive to investors (raise interest rates to attract capital inflows). Both increase demand.
+    </div>
+
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Picking only ONE tool when the answer is "Both"<br>
+      ❌ Confusing which direction: buying your OWN currency strengthens it (not selling it)<br>
+      ❌ Forgetting that raising rates has costs (slower economic growth)
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture1.html#interest-rates">Interest Rates (L1)</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture9.html#irp">IRP (L9)</a>
+      <a href="lecture9.html#fixed-rate">Fixed Exchange Rates (L9)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2024.html#q18">2024 Q18: Currency tools</a>
+    </div>
+  </div>
+
+  <!-- ======== M1 ======== -->
+  <div class="concept-card" id="m1">
+    <h3>💸 M1 Money Supply</h3>
+    <p><strong>M1 = Cash in circulation + Deposits</strong></p>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> M1 is "money you can spend RIGHT NOW" — the cash in your wallet plus the balance in your checking account. Credit cards don't count (that's borrowing, not money). When you pay your credit card bill, your deposit shrinks → M1 drops.
+    </div>
+
+    <ul>
+      <li>Burning cash → <strong>destroys M1</strong></li>
+      <li>Paying credit card bill → <strong>destroys M1</strong> (reduces deposits, credit was not M1)</li>
+      <li>Withdrawing from ATM → <strong>no change</strong> (swap deposit for cash)</li>
+      <li>CB buying MBS → changes reserves, <strong>not M1 directly</strong></li>
+    </ul>
+
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Thinking credit card spending creates M1 (credit ≠ money)<br>
+      ❌ Thinking ATM withdrawals change M1 (just swaps one form for another)<br>
+      ❌ Confusing bank reserves with M1 (reserves are not in circulation)
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture2.html#qtm">QTM (L2)</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture3.html#open-market">Open Market Operations</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2022.html#q23">2022 Q23: M1 money supply</a>
+    </div>
+  </div>
+</div>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0})">↑</button>
+<script>window.addEventListener('scroll',()=>{const p=document.documentElement.scrollTop/(document.documentElement.scrollHeight-window.innerHeight)*100;document.getElementById('progressBar').style.width=p+'%';document.getElementById('backToTop').classList.toggle('show',window.scrollY>300);});</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="analytics-events.js"></script>
+</body></html>

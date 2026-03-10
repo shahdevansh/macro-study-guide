@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formula Cheat Sheet — MBA 201B Macro Study Guide</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">📊 MBA 201B</a>
+    <div class="nav-links">
+      <a href="lecture1.html">L1</a><a href="lecture2.html">L2</a><a href="lecture3.html">L3</a>
+      <a href="lecture4.html">L4</a><a href="lecture5.html">L5</a><a href="lecture6.html">L6</a>
+      <a href="lecture7.html">L7</a><a href="lecture8.html">L8</a><a href="lecture9.html">L9</a>
+      <a href="lecture10.html">L10</a><a href="lecture11.html">L11</a><a href="lecture12.html">L12</a>
+      <span class="sep">|</span>
+      <a href="exam2022.html">2022</a><a href="exam2023.html">2023</a>
+      <a href="exam2024.html">2024</a><a href="exam2025.html">2025</a>
+      <span class="sep">|</span>
+      <a href="formulas.html" class="active">📐</a><a href="traps.html">⚠️</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <h1>📐 Formula Cheat Sheet</h1>
+    <p class="subtitle">Every key formula you need, organized by topic</p>
+  </div>
+
+  <!-- National Accounts -->
+  <h2 class="section-title" id="national-accounts"><span class="emoji">🏦</span>National Accounts</h2>
+  
+  <div class="concept-card">
+    <h3>GDP Components</h3>
+    <div class="formula-box">
+      <span class="label">GDP Identity</span>
+      Y = C + I + G + NX
+    </div>
+    <p>C = Consumption, I = Investment, G = Government spending, NX = Net exports (Exports − Imports)</p>
+    <div class="related-links">
+      <span class="link-label">📖</span><a href="lecture1.html#gdp-basics">Lecture 1: GDP Basics</a>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <h3>GDP Deflator</h3>
+    <div class="formula-box">
+      <span class="label">Deflator</span>
+      GDP Deflator = Nominal GDP / Real GDP
+    </div>
+    <div class="example-box">
+      <div class="label">💡 Example</div>
+      Nominal = $21.5T, Real = $20.7T → Deflator = 21.5/20.7 ≈ 1.04
+    </div>
+    <div class="related-links">
+      <span class="link-label">📖</span><a href="lecture1.html#gdp-deflator">Lecture 1: GDP Deflator</a>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <h3>Price Index & Inflation</h3>
+    <div class="formula-box">
+      <span class="label">Weighted Price Index</span>
+      P = Σ (weight_i × price_i)<br><br>
+      <span class="label">Inflation Rate</span>
+      π = (P_t − P_{t-1}) / P_{t-1}
+    </div>
+    <div class="example-box">
+      <div class="label">💡 Example</div>
+      Beer weight 0.7, Soju weight 0.3. Beer $5→$6, Soju $7→$9.<br>
+      P₁ = 0.7(5) + 0.3(7) = 5.60 &nbsp;|&nbsp; P₂ = 0.7(6) + 0.3(9) = 6.90<br>
+      Inflation = (6.90 − 5.60) / 5.60 = 23.2%
+    </div>
+    <div class="related-links">
+      <span class="link-label">📖</span><a href="lecture1.html#price-index">Lecture 1: Price Index</a>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <h3>Real Exchange Rate</h3>
+    <div class="formula-box">
+      <span class="label">Real Exchange Rate</span>
+      RER = e × (P* / P)<br><br>
+      e = nominal exchange rate (domestic per foreign)<br>
+      P* = foreign price level, P = domestic price level<br><br>
+      RER > 1 → domestic goods are more expensive than foreign
+    </div>
+    <div class="related-links">
+      <span class="link-label">📖</span><a href="lecture1.html#real-exchange-rate">Lecture 1: Real Exchange Rate</a>
+    </div>
+  </div>
+
+  <!-- Money & Interest Rates -->
+  <h2 class="section-title" id="money"><span class="emoji">💰</span>Money & Interest Rates</h2>
+
+  <div class="concept-card">
+    <h3>Fisher Equation</h3>
+    <div class="formula-box">
+      <span class="label">Fisher Equation</span>
+      r = i − π<br><br>
+      r = real interest rate<br>
+      i = nominal interest rate<br>
+      π = inflation rate
+    </div>
+    <div class="tip-box">
+      <div class="label">🎯 Exam Tip</div>
+      Higher inflation → lower real rate (for given nominal rate). This is how inflation helps borrowers.
+    </div>
+    <div class="related-links">
+      <span class="link-label">📖</span><a href="lecture2.html#fisher">Lecture 2: Fisher Equation</a>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <h3>Quantity Theory of Money (QTM)</h3>
+    <div class="formula-box">
+      <span class="label">QTM</span>
+      M × V = P × Y<br><br>
+      <span class="label">Growth Rate Form</span>
+      π = g_M + g_V − g_Y<br><br>
+      π = inflation, g_M = money growth, g_V = velocity growth, g_Y = output growth
+    </div>
+    <div class="example-box">
+      <div class="label">💡 Example</div>
+      Want 4% inflation, velocity constant (g_V=0), output grows 3%:<br>
+      4% = g_M + 0 − 3% → g_M = 7%
+    </div>
+    <div class="related-links">
+      <span class="link-label">📖</span><a href="lecture2.html#qtm">Lecture 2: QTM</a>
+    </div>
+  </div>
+
+  <!-- Labor -->
+  <h2 class="section-title" id="labor"><span class="emoji">👷</span>Labor</h2>
+
+  <div class="concept-card">
+    <h3>Steady-State Unemployment</h3>
+    <div class="formula-box">
+      <span class="label">Steady-State Unemployment Rate</span>
+      U/LF = s / (s + f)<br><br>
+      s = separation rate (job loss rate)<br>
+      f = finding rate (job finding rate)<br><br>
+      <span class="label">Employment Rate</span>
+      Employment Rate = 1 − U/LF
+    </div>
+    <div class="example-box">
+      <div class="label">💡 Example</div>
+      s = 5%, f = 45%: U/LF = 0.05 / (0.05 + 0.45) = 0.05/0.50 = 10%<br>
+      Employment rate = 90%
+    </div>
+    <div class="related-links">
+      <span class="link-label">📖</span><a href="lecture5.html#steady-state">Lecture 5: Steady-State Unemployment</a>
+    </div>
+  </div>
+
+  <!-- Growth -->
+  <h2 class="section-title" id="growth"><span class="emoji">📈</span>Economic Growth</h2>
+
+  <div class="concept-card">
+    <h3>Growth Accounting (Solow)</h3>
+    <div class="formula-box">
+      <span class="label">Production Function</span>
+      Y = A × K^α × L^(1−α)<br><br>
+      <span class="label">Growth Accounting</span>
+      g_Y = g_A + α·g_K + (1−α)·g_L<br><br>
+      g_A = TFP growth (Solow residual)<br>
+      α ≈ 1/3 (capital share)<br>
+      g_K = capital growth, g_L = labor growth
+    </div>
+    <div class="tip-box">
+      <div class="label">🎯 Exam Tip</div>
+      Capital accumulation has diminishing returns. Long-run growth depends on TFP (technology, institutions, talent allocation).
+    </div>
+    <div class="related-links">
+      <span class="link-label">📖</span><a href="lecture4.html#tfp">Lecture 4: TFP & Growth</a>
+    </div>
+  </div>
+
+  <!-- IS-MP -->
+  <h2 class="section-title" id="is-mp"><span class="emoji">📉</span>IS-MP Model</h2>
+
+  <div class="concept-card">
+    <h3>Fiscal Multiplier</h3>
+    <div class="formula-box">
+      <span class="label">Government Spending Multiplier</span>
+      Multiplier = 1 / (1 − MPC)<br><br>
+      ΔY = Multiplier × ΔG<br><br>
+      MPC = marginal propensity to consume
+    </div>
+    <div class="example-box">
+      <div class="label">💡 Example</div>
+      MPC = 0.4: Multiplier = 1/(1−0.4) = 1/0.6 = 5/3 ≈ 1.67<br>
+      If ΔG = $12M → ΔY = 12 × 5/3 = $20M
+    </div>
+    <div class="warning-box">
+      <div class="label">⚠️ Trap Alert</div>
+      Multiplier > 1 does NOT mean spending reduces debt-to-GDP. Check: 110/511 > 100/500!
+    </div>
+    <div class="related-links">
+      <span class="link-label">📖</span><a href="lecture7.html#multiplier">Lecture 7: Fiscal Multiplier</a>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <h3>IS-MP Shift Rules</h3>
+    <div class="formula-box">
+      <span class="label">What Shifts IS</span>
+      → Tax changes, government spending, consumer/business confidence, NX shocks<br><br>
+      <span class="label">What Shifts MP</span>
+      → Fed policy changes, inflation changes (Fed reaction)<br><br>
+      <span class="label">Movement Along IS (NOT a shift)</span>
+      → Interest rate change → investment change (this is ON the IS curve)
+    </div>
+    <div class="related-links">
+      <span class="link-label">📖</span><a href="lecture7.html#is-shifts">Lecture 7: IS-MP Shifts</a>
+    </div>
+  </div>
+
+  <!-- Open Economy -->
+  <h2 class="section-title" id="open-economy"><span class="emoji">🌍</span>Open Economy</h2>
+
+  <div class="concept-card">
+    <h3>Interest Rate Parity (IRP)</h3>
+    <div class="formula-box">
+      <span class="label">IRP Condition</span>
+      r = r* + θ − Δe<br><br>
+      r = domestic rate, r* = foreign rate<br>
+      θ = risk premium<br>
+      Δe = expected appreciation of domestic currency<br><br>
+      <span class="label">Simplified (no risk premium)</span>
+      Δe = r − r*<br>
+      If r > r* → currency expected to appreciate
+    </div>
+    <div class="related-links">
+      <span class="link-label">📖</span><a href="lecture9.html#irp">Lecture 9: IRP</a>
+    </div>
+  </div>
+
+  <div class="concept-card">
+    <h3>Policy Effectiveness Table</h3>
+    <table>
+      <thead>
+        <tr><th>Policy</th><th>Flexible Rate</th><th>Fixed Rate</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Monetary</strong></td><td style="color:var(--green)">✅ More effective (exchange rate amplifies)</td><td style="color:var(--red)">❌ Ineffective (must maintain peg)</td></tr>
+        <tr><td><strong>Fiscal</strong></td><td style="color:var(--yellow)">⚠️ Less effective (exchange rate offsets)</td><td style="color:var(--green)">✅ More effective (no offset)</td></tr>
+      </tbody>
+    </table>
+    <div class="related-links">
+      <span class="link-label">📖</span><a href="lecture9.html#policy-table">Lecture 9: Policy Table</a>
+    </div>
+  </div>
+
+  <!-- Debt -->
+  <h2 class="section-title" id="debt"><span class="emoji">💳</span>Debt Sustainability</h2>
+
+  <div class="concept-card">
+    <h3>Debt Dynamics Formula</h3>
+    <div class="formula-box">
+      <span class="label">Debt Accumulation</span>
+      ΔB = (r − g) × B + D<br><br>
+      B = debt-to-GDP ratio<br>
+      r = real interest rate on debt<br>
+      g = real GDP growth rate<br>
+      D = primary deficit (as % of GDP)<br><br>
+      <span class="label">Sustainability Condition</span>
+      Debt is sustainable when r &lt; g (debt grows slower than economy)
+    </div>
+    <div class="tip-box">
+      <div class="label">🎯 Key Insight</div>
+      Higher r → harder to sustain. Higher g → easier to sustain. Population decline → lower g → worse.
+    </div>
+    <div class="related-links">
+      <span class="link-label">📖</span><a href="lecture10.html#debt-formula">Lecture 10: Debt Formula</a>
+    </div>
+  </div>
+
+  <!-- Trade -->
+  <h2 class="section-title" id="trade"><span class="emoji">🚢</span>Trade & Tariffs</h2>
+
+  <div class="concept-card">
+    <h3>Tariff Calculations</h3>
+    <div class="formula-box">
+      <span class="label">With Tariff t on World Price P_w</span>
+      Domestic Price = P_w + t<br>
+      Q_s = Supply at domestic price<br>
+      Q_d = Demand at domestic price<br>
+      Imports = Q_d − Q_s<br>
+      Tariff Revenue = Imports × t<br><br>
+      <span class="label">Welfare Effects</span>
+      Consumer surplus ↓ | Producer surplus ↑ | Government revenue ↑ | DWL exists
+    </div>
+    <div class="example-box">
+      <div class="label">💡 Example</div>
+      D: Q = 100 − P, S: Q = P, P_w = 24, tariff = 16<br>
+      Domestic P = 40 → Q_s = 40, Q_d = 60, Imports = 20<br>
+      Revenue = 20 × 16 = 320
+    </div>
+    <div class="related-links">
+      <span class="link-label">📖</span><a href="lecture11.html#tariff-calc">Lecture 11: Tariff Calculations</a>
+    </div>
+  </div>
+
+  <!-- Climate -->
+  <h2 class="section-title" id="climate"><span class="emoji">🌡️</span>Climate Economics</h2>
+
+  <div class="concept-card">
+    <h3>Social Cost of Carbon & Permits</h3>
+    <div class="formula-box">
+      <span class="label">Social Cost of Carbon (SCC)</span>
+      SCC = PV of total future societal cost per ton of CO₂ emitted today<br><br>
+      <span class="label">Permit Cost per Unit</span>
+      Cost per unit = (Total emissions / Units produced) × Permit price<br><br>
+      Example: 30M tons / 1M cars × $40/permit = $1,200 per car
+    </div>
+    <div class="tip-box">
+      <div class="label">🎯 Key Policies</div>
+      <strong>Carbon tax:</strong> Price on carbon, quantity adjusts. Revenue for government.<br>
+      <strong>Cap-and-trade:</strong> Set quantity cap, price adjusts via market. Both incentivize clean tech!
+    </div>
+    <div class="related-links">
+      <span class="link-label">📖</span><a href="lecture12.html#scc">Lecture 12: SCC</a>
+      <a href="lecture12.html#cap-trade">Cap and Trade</a>
+    </div>
+  </div>
+
+</div>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0})">↑</button>
+<script>
+window.addEventListener('scroll', () => {
+  const p = document.documentElement.scrollTop / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('progressBar').style.width = p + '%';
+  document.getElementById('backToTop').classList.toggle('show', window.scrollY > 300);
+});
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="analytics-events.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L2: Inflation & Money — MBA 201B</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav"><div class="nav-inner"><a href="index.html" class="nav-brand">📊 MBA 201B</a><div class="nav-links"><a href="lecture1.html">L1</a><a href="lecture2.html" class="active">L2</a><a href="lecture3.html">L3</a><a href="lecture4.html">L4</a><a href="lecture5.html">L5</a><a href="lecture6.html">L6</a><a href="lecture7.html">L7</a><a href="lecture8.html">L8</a><a href="lecture9.html">L9</a><a href="lecture10.html">L10</a><a href="lecture11.html">L11</a><a href="lecture12.html">L12</a><span class="sep">|</span><a href="exam2022.html">2022</a><a href="exam2023.html">2023</a><a href="exam2024.html">2024</a><a href="exam2025.html">2025</a><span class="sep">|</span><a href="formulas.html">📐</a><a href="traps.html">⚠️</a></div></div></nav>
+<div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Lecture 2</div>
+<div class="container">
+  <div class="page-header">
+    <h1>Lecture 2: Inflation & Money</h1>
+    <p class="subtitle">Quantity Theory, Fisher Equation, hyperinflation, and who gets hurt</p>
+  </div>
+
+  <div class="prerequisites"><h3>🔗 Prerequisites</h3><ul>
+    <li><a href="lecture1.html#price-index">L1: Price Indices & Inflation</a> — how we measure price levels</li>
+    <li><a href="lecture1.html#gdp-basics">L1: GDP Basics</a> — understanding Y in MV = PY</li>
+    <li><a href="lecture1.html#interest-rates">L1: Interest Rates</a> — savings-investment equilibrium</li>
+  </ul></div>
+
+  <div class="objectives"><h3>🎯 Learning Objectives</h3><ul>
+    <li>Apply the Quantity Theory of Money (QTM)</li>
+    <li>Use the Fisher equation to relate nominal and real rates</li>
+    <li>Understand causes and consequences of hyperinflation</li>
+    <li>Identify winners and losers from inflation</li>
+  </ul></div>
+
+  <!-- ======== QTM ======== -->
+  <div class="concept-card" id="qtm">
+    <h3>💵 Quantity Theory of Money (QTM)</h3>
+    <div class="formula-box"><span class="label">QTM Identity</span>M × V = P × Y
+<br>In growth rates: π = g_M + g_V − g_Y
+<br>If V constant: π = g_M − g_Y</div>
+    <p>Key insight: <strong>Inflation increases with money supply growth rate</strong> (holding velocity constant and real output growth fixed).</p>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> Imagine an economy with 100 apples and $100. Each apple costs $1. Now the government prints $100 more (M doubles) but apple production stays at 100. Now each apple costs $2. That's QTM in action — more money chasing the same goods = higher prices.
+    </div>
+
+    <div class="why-matters">
+      <strong>Why this matters:</strong> QTM is the foundation of monetary policy. It explains why "printing money" causes inflation, and it's the basis for understanding hyperinflation. Central banks use this logic when deciding how much money to inject into the economy.
+    </div>
+
+    <div class="example-box"><div class="label">📝 Worked Example (2022 Q11)</div>
+      Target π = 4%, g_V = 0%, g_Y = 3%.<br>
+      4% = g_M + 0% − 3% → g_M = <strong>7%</strong>
+    </div>
+    <div class="example-box"><div class="label">📝 Step-by-Step: Solving QTM Problems</div>
+      1. Write the growth-rate form: π = g_M + g_V − g_Y<br>
+      2. Plug in what you know (usually 3 of the 4 variables)<br>
+      3. Solve for the unknown<br>
+      4. If velocity is "constant," set g_V = 0
+    </div>
+    <div class="warning-box"><div class="label">⚠️ Trap</div>
+      QTM does NOT say velocity is constant — it says inflation increases with money supply growth. Velocity is assumed constant for simplicity. Also, QTM is a long-run theory; short-run velocity can change.
+    </div>
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Forgetting to account for real GDP growth (g_Y) — inflation = money growth MINUS output growth<br>
+      ❌ Using absolute values instead of growth rates<br>
+      ❌ Claiming QTM says velocity is constant (it doesn't — that's an assumption for simplicity)
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture1.html#gdp-basics">GDP Basics (L1)</a>
+      <a href="lecture1.html#price-index">Price Indices (L1)</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture2.html#hyperinflation">Hyperinflation</a>
+      <a href="lecture3.html#open-market">Open Market Operations (L3)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2023.html#q2">2023 Q2: QTM</a>
+      <a href="exam2022.html#q11">2022 Q11: QTM calculation</a>
+    </div>
+  </div>
+
+  <!-- ======== FISHER ======== -->
+  <div class="concept-card" id="fisher">
+    <h3>📐 Fisher Equation</h3>
+    <div class="formula-box"><span class="label">Fisher Equation</span>r = i − π
+<br>real rate = nominal rate − inflation</div>
+    <p>Higher inflation → <strong>lower real rate</strong> (holding nominal rate constant). This is why inflation benefits borrowers.</p>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> If your savings account pays 5% interest (nominal) but prices rise 3% (inflation), you're only 2% richer in terms of what you can actually buy. That 2% is your real return. Fisher's equation simply formalizes this intuition.
+    </div>
+
+    <div class="why-matters">
+      <strong>Why this matters:</strong> Every financial decision — mortgages, bonds, business investment — depends on REAL rates, not nominal. The Fisher equation is the bridge between the two. It's also the foundation for understanding Interest Rate Parity (IRP) in open economies.
+    </div>
+
+    <div class="tip-box"><div class="label">🔑 Exam Tip</div>
+      The question will often say "holding nominal rate constant" implicitly. If nominal adjusts 1-for-1, real rate stays the same (Fisher effect). Watch for: "unexpected" inflation (nominal doesn't adjust) vs "expected" inflation (nominal adjusts via Fisher effect).
+    </div>
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Subtracting real from nominal (it's r = i − π, not r = π − i)<br>
+      ❌ Forgetting that EXPECTED inflation matters for ex-ante real rates, ACTUAL inflation for ex-post<br>
+      ❌ Not recognizing when "Fisher effect" means nominal rates adjust to offset inflation
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture1.html#interest-rates">Interest Rates (L1)</a>
+      <a href="lecture1.html#price-index">Price Indices (L1)</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture7.html#is-shifts">IS-MP Model (L7)</a>
+      <a href="lecture9.html#irp">Interest Rate Parity (L9)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2023.html#q19">2023 Q19: Fisher equation</a>
+    </div>
+  </div>
+
+  <!-- ======== HYPERINFLATION ======== -->
+  <div class="concept-card" id="hyperinflation">
+    <h3>🔥 Hyperinflation</h3>
+    <p>Hyperinflation occurs when governments <strong>print money to finance spending because they cannot raise sufficient revenue through taxes</strong>.</p>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> A government that can't collect taxes is like a company that can't earn revenue — it has to keep borrowing (printing money) to pay its bills. But unlike a company, a government can literally create money. The result is a death spiral: more money → higher prices → money worth less → need to print even MORE money.
+    </div>
+
+    <ul>
+      <li><strong>Ultimate cause</strong>: Fiscal failure — government can't raise enough tax revenue</li>
+      <li><strong>Proximate cause</strong>: Money printing (but this is the symptom, not root cause!)</li>
+      <li>Price controls during hyperinflation → <strong>shortages</strong>, not stabilization</li>
+      <li>NOT caused by temporary shocks</li>
+    </ul>
+    <div class="warning-box"><div class="label">⚠️ Critical Distinction</div>
+      "High money growth is the ULTIMATE cause" = <strong>WRONG</strong>. Money growth is the PROXIMATE cause. The ULTIMATE cause is fiscal failure. This distinction is THE most common exam trick on this topic.
+    </div>
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Saying money printing is the "ultimate" cause (it's proximate — the question is WHY they print)<br>
+      ❌ Thinking price controls can stabilize hyperinflation (they create shortages and black markets)<br>
+      ❌ Attributing hyperinflation to temporary shocks (it requires sustained fiscal failure)
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture2.html#qtm">QTM</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture3.html#open-market">Central Bank Tools (L3)</a>
+      <a href="lecture10.html#debt-formula">Debt Sustainability (L10)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2025.html#q9">2025 Q9: Hyperinflation causes</a>
+    </div>
+  </div>
+
+  <!-- ======== INFLATION COSTS ======== -->
+  <div class="concept-card" id="inflation-costs">
+    <h3>💔 Winners & Losers from Inflation</h3>
+    <table>
+      <tr><th>Hurt by Inflation</th><th>Helped by Inflation</th></tr>
+      <tr><td>Lenders (real value of repayment ↓)</td><td>Borrowers (real debt ↓)</td></tr>
+      <tr><td>Retirees (fixed income erodes)</td><td>Workers (can negotiate raises)</td></tr>
+      <tr><td>Poor (less access to inflation hedges like stocks/real estate)</td><td>Wealthy (can hedge with real assets)</td></tr>
+    </table>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> You lend your friend $100 and they promise to pay you back next year. If inflation is 10%, the $100 they repay buys 10% less stuff. You effectively got robbed by inflation. Your friend (the borrower) got a deal. This is why the government (the biggest borrower) isn't always in a rush to fight inflation.
+    </div>
+
+    <div class="tip-box"><div class="label">🔑 Exam Tip</div>
+      "High unexpected inflation favors borrowers over lenders" — inflation erodes the real value of debt. The key word is "unexpected" — if inflation is expected, nominal rates adjust (Fisher effect) and nobody is surprised.
+    </div>
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Saying inflation helps everyone equally (it redistributes from lenders to borrowers)<br>
+      ❌ Thinking wealthy are hurt more — per the official exam solution: inflation hurts POOR more than wealthy (poor have less access to hedges like real estate and stocks).<br>
+      ❌ Thinking inflation hurts workers more than retirees — workers can negotiate raises, retirees are on fixed income.<br>
+      ❌ Not distinguishing expected vs unexpected inflation effects
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture2.html#fisher">Fisher Equation</a>
+      <a href="lecture1.html#price-index">Price Indices (L1)</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture8.html#dynamics">AD-IA-LR Dynamics (L8)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2023.html#q13">2023 Q13: Who inflation hurts</a>
+      <a href="exam2022.html#q14">2022 Q14: Inflation costs</a>
+    </div>
+  </div>
+</div>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0})">↑</button>
+<script>window.addEventListener('scroll',()=>{const p=document.documentElement.scrollTop/(document.documentElement.scrollHeight-window.innerHeight)*100;document.getElementById('progressBar').style.width=p+'%';document.getElementById('backToTop').classList.toggle('show',window.scrollY>300);});</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="analytics-events.js"></script>
+</body></html>

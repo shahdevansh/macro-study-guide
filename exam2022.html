@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final 2022 — MBA 201B Macro Study Guide</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">📊 MBA 201B</a>
+    <div class="nav-links">
+      <a href="lecture1.html">L1</a><a href="lecture2.html">L2</a><a href="lecture3.html">L3</a>
+      <a href="lecture4.html">L4</a><a href="lecture5.html">L5</a><a href="lecture6.html">L6</a>
+      <a href="lecture7.html">L7</a><a href="lecture8.html">L8</a><a href="lecture9.html">L9</a>
+      <a href="lecture10.html">L10</a><a href="lecture11.html">L11</a><a href="lecture12.html">L12</a>
+      <span class="sep">|</span>
+      <a href="exam2022.html" class="active">2022</a><a href="exam2023.html">2023</a>
+      <a href="exam2024.html">2024</a><a href="exam2025.html">2025</a>
+      <span class="sep">|</span>
+      <a href="formulas.html">📐</a><a href="traps.html">⚠️</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <h1>Final Exam 2022</h1>
+    <p class="subtitle">23 questions — test yourself on the full course</p>
+    <div class="badge">Interactive Quiz</div>
+  </div>
+
+  <div class="score-bar" id="scoreBar">
+    <div><span class="score" id="scoreNum">0</span><span class="total"> / 23 correct</span></div>
+    <div class="progress-fill"><div class="progress-fill-inner" id="scoreFill" style="width:0%"></div></div>
+    <button class="reset-btn" onclick="resetQuiz()">↻ Reset</button>
+  </div>
+
+  <div id="quizContainer"></div>
+
+  <div class="review-summary" id="reviewSummary" style="display:none">
+    <h3>📋 Results Summary</h3>
+    <p style="color:var(--text-muted);margin-bottom:1rem" id="reviewSubtitle"></p>
+    <div id="reviewList"></div>
+  </div>
+</div>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0})">↑</button>
+
+<script>
+const questions = [
+  {id:1, text:"A group historically facing discrimination enters STEM fields as discrimination falls. Effect on economic growth?", type:"one",
+    options:[{label:"A",text:"No change (same number of scientists)."},{label:"B",text:"Decrease (barriers gave incentive)."},{label:"C",text:"Increase (better allocation of talent)."},{label:"D",text:"Not enough info."}],
+    correct:["C"], explanation:"Better allocation of talent across occupations increases TFP and thus economic growth. When talented people are freed from discrimination, they move to where their skills are most productive.", concept:"Growth — TFP", conceptLink:"lecture4.html#tfp"},
+  {id:2, text:"Sweden decreases payroll tax for young workers. Effect on employment rate?", type:"one",
+    options:[{label:"A",text:"Higher"},{label:"B",text:"Lower"},{label:"C",text:"Unchanged"},{label:"D",text:"Not enough info"}],
+    correct:["A"], explanation:"Lower payroll tax reduces the cost of hiring young workers → labor demand increases → employment rate rises.", concept:"Labor — Demand Shifts", conceptLink:"lecture5.html#labor-supply"},
+  {id:3, text:"AI replaces college-level writing tasks + increased demand for transport workers. Effect on college/non-college wage gap?", type:"one",
+    options:[{label:"A",text:"Both rise"},{label:"B",text:"College rise, non-college fall"},{label:"C",text:"College fall, non-college rise"},{label:"D",text:"Both fall"}],
+    correct:["C"], explanation:"AI reduces demand for college-educated workers (writing tasks automated) → college wages fall. Increased demand for transport workers (non-college) → non-college wages rise. Gap narrows/reverses.", concept:"Labor — College Wage Premium", conceptLink:"lecture6.html#college-premium"},
+  {id:4, text:"Italy's short-term work program (government pays part of salary during shocks). Effect on unemployment type?", type:"one",
+    options:[{label:"A",text:"Increase frictional"},{label:"B",text:"Decrease frictional"},{label:"C",text:"Increase structural"},{label:"D",text:"Decrease structural"}],
+    correct:["B"], explanation:"Short-term work programs keep workers attached to firms during shocks → fewer layoffs → less time spent searching for new jobs → less frictional unemployment.", concept:"Labor — Frictional Unemployment", conceptLink:"lecture5.html#unemployment-types"},
+  {id:5, text:"France: firms must pay fired workers 50% of wage for a year. Effect on frictional unemployment?", type:"one",
+    options:[{label:"A",text:"No impact"},{label:"B",text:"Increase"},{label:"C",text:"Decrease"},{label:"D",text:"Not enough info"}],
+    correct:["D"], explanation:"Costly to fire → fewer layoffs (↓ frictional unemployment), but also fewer hires because firms are cautious (↑ frictional unemployment). The net effect is ambiguous.", concept:"Labor — Frictional Unemployment", conceptLink:"lecture5.html#unemployment-types"},
+  {id:6, text:"India raised tariffs. Government says 'great success' due to tariff revenue. How to respond?", type:"two",
+    options:[{label:"A",text:"Consumers better off (prefer domestic goods)"},{label:"B",text:"Consumers worse off (higher prices)"},{label:"C",text:"Domestic producers worse off"},{label:"D",text:"Doesn't account for deadweight loss"}],
+    correct:["B","D"], explanation:"Consumers pay higher prices (worse off). The government ignores the deadweight loss from reduced trade and misallocation. Producers actually benefit from higher domestic prices.", concept:"Trade — Tariff Effects", conceptLink:"lecture11.html#tariff-effects"},
+  {id:7, text:"When is the US more likely to benefit from a tariff?", type:"one",
+    options:[{label:"A",text:"Small country, many producers"},{label:"B",text:"Perfectly inelastic US supply"},{label:"C",text:"US is a large consumer of the product"},{label:"D",text:"US imposes a large tariff"}],
+    correct:["C"], explanation:"When the US is a large consumer, its tariff can push down the world price (terms-of-trade gain). This gain can exceed the deadweight loss, creating net welfare improvement.", concept:"Trade — Large Economy Tariffs", conceptLink:"lecture11.html#large-tariff"},
+  {id:8, text:"Argentina considering fixing the peso to USD. Which effects on debt sustainability?", type:"two",
+    options:[{label:"A",text:"Increase sustainability if stable peso curbs inflation/promotes growth"},{label:"B",text:"Decrease sustainability if other currencies depreciate"},{label:"C",text:"Increase sustainability if stable peso increases imports"},{label:"D",text:"Decrease sustainability if CB can't print pesos for deficits"}],
+    correct:["A","B"], explanation:"A: Stable currency → lower inflation → better growth → sustainable debt. B: If other currencies depreciate against USD (and thus peso), Argentina's exports become expensive → growth slows → debt less sustainable.", concept:"Debt — Exchange Rate & Debt", conceptLink:"lecture10.html#debt-formula"},
+  {id:9, text:"Malaysia: CB cuts rates + no taxes during pandemic. Effect on debt sustainability?", type:"one",
+    options:[{label:"A",text:"Increase"},{label:"B",text:"Decrease"},{label:"C",text:"No change"},{label:"D",text:"Not enough info"}],
+    correct:["D"], explanation:"Lower rates help (↓r in debt formula), but no tax revenue increases the deficit. The net effect on debt sustainability is ambiguous — it depends on magnitudes.", concept:"Debt — Sustainability Formula", conceptLink:"lecture10.html#debt-formula"},
+  {id:10, text:"Fed wants to fight inflation by raising the Federal Funds Rate. Which conventional operations help?", type:"two",
+    options:[{label:"A",text:"Sell government securities"},{label:"B",text:"Purchase government securities"},{label:"C",text:"Increase reserve requirements"},{label:"D",text:"Increase interest on reserves"}],
+    correct:["A","C","D"], explanation:"A: Selling securities drains reserves → tightens. C: Higher reserve requirements reduce lendable funds → tightens. D: Higher IOR incentivizes banks to hold reserves rather than lend → tightens. B is wrong — purchasing securities is expansionary.", concept:"Central Banks — Tools", conceptLink:"lecture3.html#conventional-tools"},
+  {id:11, text:"QTM: What money growth rate produces 4% inflation if velocity is constant and real output grows 3%?", type:"one",
+    options:[{label:"A",text:"1%"},{label:"B",text:"7%"},{label:"C",text:"4%"},{label:"D",text:"3%"}],
+    correct:["B"], explanation:"π = g_M + g_V − g_Y → 4% = g_M + 0% − 3% → g_M = 7%.", concept:"Inflation — QTM", conceptLink:"lecture2.html#qtm"},
+  {id:12, text:"Which events don't count for 2021 GDP?", type:"two",
+    options:[{label:"A",text:"Farmer sells tomatoes produced in 2021"},{label:"B",text:"Christina buys an old apartment in 2021"},{label:"C",text:"GM sells cars in 2021 that were produced in 2020"},{label:"D",text:"Law firm provides service March–Oct 2021"}],
+    correct:["B","C"], explanation:"B: Old apartment was produced in a prior year — only new production counts. C: Cars produced in 2020 were counted in 2020 GDP. A and D are current-year production/services.", concept:"GDP — What Counts", conceptLink:"lecture1.html#gdp-basics"},
+  {id:13, text:"Population aging: old save more than young. Investment behavior unchanged. Real interest rate?", type:"one",
+    options:[{label:"A",text:"Constant"},{label:"B",text:"Increase"},{label:"C",text:"Decrease"},{label:"D",text:"Ambiguous"}],
+    correct:["C"], explanation:"More old people → aggregate savings increases → savings curve shifts right → equilibrium real interest rate decreases (more supply of loanable funds).", concept:"GDP — Savings-Investment", conceptLink:"lecture1.html#interest-rates"},
+  {id:14, text:"Inflation typically hurts...", type:"two",
+    options:[{label:"A",text:"Workers more than retired"},{label:"B",text:"Retired more than workers"},{label:"C",text:"Wealthy more than poor"},{label:"D",text:"Borrowers more than lenders"}],
+    correct:["B"], explanation:"B: Retired people live on fixed income — inflation erodes purchasing power. Workers can negotiate raises. C is WRONG: per the official solution, inflation hurts poor MORE than wealthy (poor have less access to inflation hedges like real estate and stocks). D is WRONG: inflation HELPS borrowers by eroding the real value of their debt — it hurts LENDERS.", concept:"Inflation — Costs", conceptLink:"lecture2.html#inflation-costs"},
+  {id:15, text:"War in Eastern Europe decreases confidence in Western Europe. IS-MP and AD-IA-LR?", type:"one",
+    options:[{label:"A",text:"IS right, AD right, ECB raises rates, same output/inflation, higher r"},{label:"B",text:"IS doesn't move, AD right, ECB raises rates"},{label:"C",text:"IS left, AD left, ECB lowers rates, same output, lower inflation, lower r"},{label:"D",text:"IS left, AD left, ECB doesn't respond, lower output, lower inflation"}],
+    correct:["C"], explanation:"Lower confidence → less consumption/investment → IS shifts left → AD shifts left → output below potential → ECB eases (lowers rates) → output returns to potential, but at lower inflation and lower r.", concept:"AD-IA-LR — Confidence Shock", conceptLink:"lecture8.html#dynamics"},
+  {id:16, text:"Permanent US tax cut. New long-run equilibrium?", type:"one",
+    options:[{label:"A",text:"Higher output, same inflation, higher r"},{label:"B",text:"Higher output, higher inflation, same r"},{label:"C",text:"Same output, higher inflation, higher r"},{label:"D",text:"Same output, higher inflation, same r"}],
+    correct:["C"], explanation:"IS shifts right → AD shifts right → output above potential → inflation rises → Fed tightens (MP up) → output returns to Y*. Long-run: same output, higher inflation, higher r.", concept:"AD-IA-LR — Long Run", conceptLink:"lecture8.html#dynamics"},
+  {id:17, text:"Sudden inflation increase. Dynamic response?", type:"one",
+    options:[{label:"A",text:"Fed raises real r, temporary recession, returns to normal."},{label:"B",text:"Fed lowers r, temporary expansion."},{label:"C",text:"Fed doesn't respond, recession."},{label:"D",text:"Fed doesn't respond, expansion."}],
+    correct:["A"], explanation:"Inflation spike → Fed raises real rates to fight it → output falls below potential (recession) → inflation gradually falls → Fed eases → economy returns to equilibrium.", concept:"AD-IA-LR — Inflation Shock", conceptLink:"lecture8.html#dynamics"},
+  {id:18, text:"Qatar (fixed to USD). US raises r*. What happens to Qatar?", type:"one",
+    options:[{label:"A",text:"Dollar appreciates vs Qatar → Qatar NX up → expansion"},{label:"B",text:"Dollar depreciates → NX down → recession"},{label:"C",text:"Dollar depreciates → Qatar lowers r → expansion"},{label:"D",text:"Dollar more attractive → Qatar must raise r → recession"}],
+    correct:["D"], explanation:"Fixed exchange rate → Qatar must match US rate increase to maintain the peg → higher domestic rates → lower investment and consumption → recession.", concept:"Open Economy — Fixed Rate", conceptLink:"lecture9.html#fixed-rate"},
+  {id:19, text:"Fiscal contraction decreases output more severely in...", type:"two",
+    options:[{label:"A",text:"Open flexible vs closed"},{label:"B",text:"Closed vs open flexible"},{label:"C",text:"Open fixed vs open flexible"},{label:"D",text:"Open flexible vs closed"}],
+    correct:["B","C"], explanation:"Fiscal policy is LESS effective under flexible rates (exchange rate partially offsets via NX). So fiscal contraction hits harder in closed economies and fixed-rate economies where there's no exchange rate cushion.", concept:"Open Economy — Policy Table", conceptLink:"lecture9.html#policy-table"},
+  {id:20, text:"Chile (floating rate). Political instability raises risk premium θ.", type:"two",
+    options:[{label:"A",text:"Peso appreciates"},{label:"B",text:"Peso depreciates"},{label:"C",text:"Recession"},{label:"D",text:"Expansion"}],
+    correct:["B","D"], explanation:"Higher risk premium → IRP: r = r* + θ − Δe → peso depreciates → NX increases → IS shifts right → output increases. Despite instability, the depreciation provides an expansionary boost.", concept:"Open Economy — Risk Premium", conceptLink:"lecture9.html#irp"},
+  {id:21, text:"Majority of the gender wage gap is explained by...", type:"one",
+    options:[{label:"A",text:"Women in jobs with fewer hours that pay less per hour"},{label:"B",text:"Women in lower-paying occupations"},{label:"C",text:"Prevalence of bonus pay"},{label:"D",text:"Men have higher education"}],
+    correct:["A"], explanation:"Research shows the majority of the gender wage gap is explained by women working in jobs with fewer hours and receiving lower hourly compensation — related to hours worked and compensation structure.", concept:"Labor — Wage Inequality", conceptLink:"lecture6.html#college-premium"},
+  {id:22, text:"Germany 2015 raised minimum wage. Rural areas saw employment increase vs urban. Explanation?", type:"one",
+    options:[{label:"A",text:"Monopsony power (more prevalent in rural areas with fewer employers)"},{label:"B",text:"Rural workers are more productive"},{label:"C",text:"Urban areas had higher unemployment"},{label:"D",text:"Minimum wage was set too low in urban areas"}],
+    correct:["A"], explanation:"Rural areas have fewer employers → more monopsony power → employers set wages below competitive level. A minimum wage increase pushes wages toward the competitive equilibrium, which can increase employment.", concept:"Labor — Minimum Wage", conceptLink:"lecture5.html#min-wage"},
+  {id:23, text:"M1 is destroyed in the economy whenever (select all that apply):", type:"two",
+    options:[{label:"A",text:"I withdraw cash from my bank account"},{label:"B",text:"I burn dollar bills"},{label:"C",text:"I pay my credit card bill"},{label:"D",text:"The CB buys mortgage-backed securities"}],
+    correct:["B","C"], explanation:"B: Burning dollar bills destroys physical currency — that money is gone from M1. C: Paying your credit card bill destroys the credit that was previously extended — credit card balances are part of M1, and repayment extinguishes them. A is WRONG: withdrawing cash swaps deposits for cash, both are in M1, so net M1 is unchanged. D is WRONG: CB buying MBS changes reserves, not M1 directly.", concept:"Inflation — Money Supply", conceptLink:"lecture2.html#qtm"}
+];
+
+let score = 0, answered = 0, results = [];
+const container = document.getElementById('quizContainer');
+
+function renderQuiz() {
+  container.innerHTML = '';
+  questions.forEach(q => {
+    const maxSel = q.correct.length;
+    const div = document.createElement('div');
+    div.className = 'question-card';
+    div.id = 'q' + q.id;
+    div.innerHTML = `
+      <div class="q-header">
+        <div class="q-num">${q.id}</div>
+        <span class="q-type">${q.type === 'one' ? 'Select one' : 'Select ' + maxSel}</span>
+      </div>
+      <div class="q-text">${q.text}</div>
+      <div class="options" data-qid="${q.id}">
+        ${q.options.map(o => `<button class="option-btn" data-label="${o.label}" onclick="handleOption(${q.id},'${o.label}',this)">${o.label}. ${o.text}</button>`).join('')}
+      </div>
+      ${q.type === 'two' ? `<button class="submit-two-btn" id="submit-${q.id}" style="display:none" disabled onclick="submitTwo(${q.id})">Submit Answer</button>` : ''}
+      <div class="explanation" id="exp-${q.id}"></div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+const selections = {};
+function handleOption(qid, label, btn) {
+  const q = questions.find(x => x.id === qid);
+  const card = document.getElementById('q' + qid);
+  if (card.classList.contains('correct') || card.classList.contains('incorrect')) return;
+  const maxSel = q.correct.length;
+  if (q.type === 'one') { checkAnswer(qid, [label]); }
+  else {
+    if (!selections[qid]) selections[qid] = [];
+    const idx = selections[qid].indexOf(label);
+    if (idx > -1) { selections[qid].splice(idx, 1); btn.classList.remove('selected'); }
+    else { if (selections[qid].length < maxSel) { selections[qid].push(label); btn.classList.add('selected'); } }
+    const submitBtn = document.getElementById('submit-' + qid);
+    submitBtn.style.display = selections[qid].length > 0 ? 'inline-block' : 'none';
+    submitBtn.disabled = selections[qid].length !== maxSel;
+  }
+}
+function submitTwo(qid) { checkAnswer(qid, selections[qid]); }
+
+function checkAnswer(qid, chosen) {
+  const q = questions.find(x => x.id === qid);
+  const card = document.getElementById('q' + qid);
+  const isCorrect = chosen.length === q.correct.length && chosen.every(c => q.correct.includes(c));
+  card.querySelectorAll('.option-btn').forEach(btn => {
+    btn.classList.add('disabled');
+    const lbl = btn.dataset.label;
+    if (q.correct.includes(lbl)) btn.classList.add('correct-answer');
+    else if (chosen.includes(lbl)) btn.classList.add('wrong-answer');
+  });
+  const submitBtn = document.getElementById('submit-' + qid);
+  if (submitBtn) submitBtn.style.display = 'none';
+  card.classList.add(isCorrect ? 'correct' : 'incorrect');
+  if (isCorrect) score++;
+  answered++;
+  results.push({id: qid, correct: isCorrect, concept: q.concept, conceptLink: q.conceptLink});
+  const exp = document.getElementById('exp-' + qid);
+  exp.innerHTML = `
+    <div class="result ${isCorrect ? 'pass' : 'fail'}">${isCorrect ? '✅ Correct!' : '❌ Incorrect — Answer: ' + q.correct.join(', ')}</div>
+    <div class="exp-text">${q.explanation}</div>
+    <a class="concept-link" href="${q.conceptLink}">📖 ${q.concept}</a>
+  `;
+  exp.classList.add('show');
+  updateScore();
+  if (answered === questions.length) showSummary();
+}
+
+function updateScore() {
+  document.getElementById('scoreNum').textContent = score;
+  document.getElementById('scoreFill').style.width = (answered / questions.length * 100) + '%';
+}
+
+function showSummary() {
+  const summary = document.getElementById('reviewSummary');
+  summary.style.display = 'block';
+  document.getElementById('reviewSubtitle').textContent = `You scored ${score} / ${questions.length} (${Math.round(score/questions.length*100)}%)`;
+  const missed = results.filter(r => !r.correct);
+  const list = document.getElementById('reviewList');
+  if (missed.length === 0) {
+    list.innerHTML = '<p style="color:var(--green);font-weight:600">🎉 Perfect score! You nailed every question.</p>';
+  } else {
+    list.innerHTML = missed.map(m => `<div class="review-item"><span style="color:var(--red)">Q${m.id} — ${m.concept}</span><a href="${m.conceptLink}">Review →</a></div>`).join('');
+  }
+}
+
+function resetQuiz() {
+  score = 0; answered = 0; results = [];
+  Object.keys(selections).forEach(k => delete selections[k]);
+  document.getElementById('reviewSummary').style.display = 'none';
+  updateScore(); renderQuiz(); window.scrollTo({top: 0});
+}
+
+renderQuiz();
+window.addEventListener('scroll', () => {
+  const p = document.documentElement.scrollTop / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('progressBar').style.width = p + '%';
+  document.getElementById('backToTop').classList.toggle('show', window.scrollY > 300);
+});
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="analytics-events.js"></script>
+</body>
+</html>

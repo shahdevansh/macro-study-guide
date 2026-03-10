@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L8: Business Cycles II — AD-IA-LR — MBA 201B</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav"><div class="nav-inner"><a href="index.html" class="nav-brand">📊 MBA 201B</a><div class="nav-links"><a href="lecture1.html">L1</a><a href="lecture2.html">L2</a><a href="lecture3.html">L3</a><a href="lecture4.html">L4</a><a href="lecture5.html">L5</a><a href="lecture6.html">L6</a><a href="lecture7.html">L7</a><a href="lecture8.html" class="active">L8</a><a href="lecture9.html">L9</a><a href="lecture10.html">L10</a><a href="lecture11.html">L11</a><a href="lecture12.html">L12</a><span class="sep">|</span><a href="exam2022.html">2022</a><a href="exam2023.html">2023</a><a href="exam2024.html">2024</a><a href="exam2025.html">2025</a><span class="sep">|</span><a href="formulas.html">📐</a><a href="traps.html">⚠️</a></div></div></nav>
+<div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Lecture 8</div>
+<div class="container">
+  <div class="page-header">
+    <h1>Lecture 8: Business Cycles II — AD-IA-LR</h1>
+    <p class="subtitle">Dynamic adjustment, demand & supply shocks, long-run equilibrium</p>
+  </div>
+
+  <div class="prerequisites"><h3>🔗 Prerequisites</h3><ul>
+    <li><a href="lecture7.html#is-shifts">L7: IS-MP Model</a> — AD is derived from IS-MP</li>
+    <li><a href="lecture7.html#mp-shifts">L7: MP Curve Shifts</a> — Fed's reaction function</li>
+    <li><a href="lecture2.html#fisher">L2: Fisher Equation</a> — real vs nominal rates</li>
+    <li><a href="lecture2.html#inflation-costs">L2: Inflation Costs</a> — why inflation matters</li>
+  </ul></div>
+
+  <div class="objectives"><h3>🎯 Learning Objectives</h3><ul>
+    <li>Trace dynamic adjustment paths in AD-IA-LR framework</li>
+    <li>Analyze inflation shocks (positive and negative)</li>
+    <li>Analyze demand shocks (IS shifts → AD shifts)</li>
+    <li>Handle combined supply + demand shocks</li>
+  </ul></div>
+
+  <!-- ======== DYNAMICS ======== -->
+  <div class="concept-card" id="dynamics">
+    <h3>🔄 Dynamic Adjustment — The Framework</h3>
+    <p><strong>AD curve</strong>: derived from IS-MP. Shows inverse relationship between inflation and output.</p>
+    <p><strong>IA line</strong>: Inflation Adjustment — horizontal line at current inflation (sticky in short run).</p>
+    <p><strong>LR line</strong>: Long-run potential output — vertical at Y*.</p>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> Think of the economy as a pendulum. Y* is the resting position. Shocks push it away (above or below potential). The adjustment mechanism (Fed reaction + inflation dynamics) acts like gravity, pulling it back. Inflation shocks are like nudging the pendulum sideways — it swings but returns. Demand shocks are like moving the whole mounting point — the pendulum finds a new resting height (inflation level) but the same horizontal position (Y*).
+    </div>
+
+    <div class="why-matters">
+      <strong>Why this matters:</strong> AD-IA-LR is the COMPLETE macro model for this course. It tells you what happens in both the short run AND long run after any shock. This framework appears in 6-8 exam questions every year — it's the single most important model to master.
+    </div>
+
+    <div class="tip-box"><div class="label">🔑 Master Rule</div>
+      Always ask: Is output above or below potential?<br>
+      Y > Y* → inflation rises (IA shifts up)<br>
+      Y < Y* → inflation falls (IA shifts down)<br>
+      <strong>Long run: output always returns to Y*.</strong> The only question is what happens to inflation and rates.
+    </div>
+
+    <div class="example-box"><div class="label">📝 Step-by-Step: Solving ANY AD-IA-LR Problem</div>
+      1. Identify the shock type: inflation shock (IA shift) or demand shock (AD shift)?<br>
+      2. Shift the appropriate curve<br>
+      3. Find short-run equilibrium (intersection of AD and new IA)<br>
+      4. Ask: Is Y above or below Y*?<br>
+      5. If Y > Y*: inflation rises → IA shifts up → repeat<br>
+      6. If Y < Y*: inflation falls → IA shifts down → repeat<br>
+      7. Long run: Y returns to Y*. Report final inflation and r.
+    </div>
+
+    <h4 style="margin-top:1.5rem;">⬇️ Negative Inflation Shock (2025 Q20)</h4>
+    <div class="example-box"><div class="label">📝 Step-by-Step</div>
+      1. Surprise: inflation falls → IA shifts down<br>
+      2. Fed sees lower inflation → lowers rates (moves along MP) → output rises above Y*<br>
+      3. Y > Y* → inflation starts rising back up<br>
+      4. Eventually returns to original equilibrium<br>
+      <strong>Result: temporary expansion, then back to normal. LR = no change.</strong>
+    </div>
+
+    <h4 style="margin-top:1rem;">⬆️ Positive Inflation Shock (2022 Q17)</h4>
+    <div class="example-box"><div class="label">📝 Step-by-Step</div>
+      1. Surprise inflation rise → IA shifts up<br>
+      2. Fed raises real rate (moves along MP) → output below Y*<br>
+      3. Y < Y* → inflation falls back down<br>
+      4. Returns to original equilibrium<br>
+      <strong>Result: temporary recession, then back to normal. LR = no change.</strong>
+    </div>
+
+    <h4 style="margin-top:1rem;">📉 Demand Shock: Tax Increase (2023 Q12)</h4>
+    <div class="example-box"><div class="label">📝 Step-by-Step</div>
+      1. Tax increase → IS left → AD left<br>
+      2. Short run: output falls, but IA is sticky → inflation unchanged initially<br>
+      3. Over time: Y < Y* → inflation falls → IA shifts down<br>
+      4. Fed eventually eases → output returns to Y*<br>
+      <strong>Long run: same Y*, lower inflation, lower r.</strong>
+    </div>
+
+    <h4 style="margin-top:1rem;">📈 Demand Shock: Tax Cut (2022 Q16)</h4>
+    <div class="example-box"><div class="label">📝 Long-Run Result</div>
+      IS right → AD right → Y > Y* → inflation rises → Fed raises r → MP left<br>
+      <strong>Long run: same Y*, HIGHER inflation, HIGHER r.</strong>
+    </div>
+
+    <h4 style="margin-top:1rem;">💥 Combined: COVID-type (Supply + Demand)</h4>
+    <div class="example-box"><div class="label">📝 Both AD falls AND LR shifts left</div>
+      If AD falls MORE than LR shifts → Y below new Y* → inflation FALLS<br>
+      If AD falls LESS than LR shifts → Y above new Y* → inflation RISES<br>
+      <strong>Direction of inflation is AMBIGUOUS — depends on relative magnitudes.</strong>
+    </div>
+
+    <div class="warning-box"><div class="label">⚠️ Common Long-Run Mistakes</div>
+      <strong>Inflation shocks:</strong> LR = everything returns to original (same π, same Y*, same r)<br>
+      <strong>Demand shocks:</strong> LR = same Y* but DIFFERENT π and r<br>
+      Don't mix these up! Inflation shocks are temporary; demand shocks permanently change the inflation level.
+    </div>
+
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Saying inflation shocks permanently change inflation (they don't — economy returns to original)<br>
+      ❌ Saying demand shocks don't change long-run inflation (they do — AD shifts change the equilibrium π)<br>
+      ❌ Forgetting to check "Y vs Y*" at each step — this drives the entire adjustment<br>
+      ❌ In COVID-type questions: saying inflation definitely rises or falls (it's ambiguous!)
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture7.html#is-shifts">IS-MP Model (L7)</a>
+      <a href="lecture7.html#mp-shifts">MP Curve Shifts (L7)</a>
+      <a href="lecture2.html#inflation-costs">Inflation (L2)</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture9.html#monetary-open">Open Economy AD-IA (L9)</a>
+      <a href="lecture10.html#debt-formula">Debt Sustainability (L10)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2025.html#q20">2025 Q20: Negative inflation shock</a>
+      <a href="exam2024.html#q3">2024 Q3: Long-run tax effect</a>
+      <a href="exam2024.html#q15">2024 Q15: COVID long-run</a>
+      <a href="exam2023.html#q10">2023 Q10: COVID AD/LR</a>
+      <a href="exam2023.html#q12">2023 Q12: Tax increase</a>
+      <a href="exam2022.html#q15">2022 Q15: Confidence shock</a>
+      <a href="exam2022.html#q16">2022 Q16: Permanent tax cut</a>
+      <a href="exam2022.html#q17">2022 Q17: Inflation shock</a>
+    </div>
+  </div>
+</div>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0})">↑</button>
+<script>window.addEventListener('scroll',()=>{const p=document.documentElement.scrollTop/(document.documentElement.scrollHeight-window.innerHeight)*100;document.getElementById('progressBar').style.width=p+'%';document.getElementById('backToTop').classList.toggle('show',window.scrollY>300);});</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="analytics-events.js"></script>
+</body></html>

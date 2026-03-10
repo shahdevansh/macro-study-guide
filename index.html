@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MBA 201B Macro Study Guide</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">📊 MBA 201B</a>
+    <div class="nav-links">
+      <a href="lecture1.html">L1</a><a href="lecture2.html">L2</a><a href="lecture3.html">L3</a>
+      <a href="lecture4.html">L4</a><a href="lecture5.html">L5</a><a href="lecture6.html">L6</a>
+      <a href="lecture7.html">L7</a><a href="lecture8.html">L8</a><a href="lecture9.html">L9</a>
+      <a href="lecture10.html">L10</a><a href="lecture11.html">L11</a><a href="lecture12.html">L12</a>
+      <span class="sep">|</span>
+      <a href="exam2022.html">2022</a><a href="exam2023.html">2023</a>
+      <a href="exam2024.html">2024</a><a href="exam2025.html">2025</a>
+      <span class="sep">|</span>
+      <a href="formulas.html">📐</a><a href="traps.html">⚠️</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <h1>MBA 201B Macroeconomics</h1>
+    <p class="subtitle">Your complete final exam study guide — lectures, practice exams, formulas & traps</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">12</div><div class="label">Lectures</div></div>
+      <div class="hero-stat"><div class="num">4</div><div class="label">Past Exams</div></div>
+      <div class="hero-stat"><div class="num">88</div><div class="label">Practice Qs</div></div>
+    </div>
+  </div>
+
+  <h2 class="section-title"><span class="emoji">📚</span>Lecture Notes</h2>
+  <div class="grid-3">
+    <a href="lecture1.html" class="lecture-card"><div class="num">01</div><div class="title">GDP, National Accounts & Price Indices</div><div class="desc">GDP components, deflator, CPI, real exchange rate</div></a>
+    <a href="lecture2.html" class="lecture-card"><div class="num">02</div><div class="title">Inflation & Money</div><div class="desc">QTM, Fisher equation, hyperinflation, costs of inflation</div></a>
+    <a href="lecture3.html" class="lecture-card"><div class="num">03</div><div class="title">Central Banks & Monetary Policy</div><div class="desc">QE, QT, yield curve, currency tools</div></a>
+    <a href="lecture4.html" class="lecture-card"><div class="num">04</div><div class="title">Economic Growth</div><div class="desc">Solow model, TFP, capital misallocation</div></a>
+    <a href="lecture5.html" class="lecture-card"><div class="num">05</div><div class="title">Labor I — Basics & Unemployment</div><div class="desc">Steady-state, types, supply/demand, min wage</div></a>
+    <a href="lecture6.html" class="lecture-card"><div class="num">06</div><div class="title">Labor II — Inequality</div><div class="desc">College premium, China shock, COVID wages</div></a>
+    <a href="lecture7.html" class="lecture-card"><div class="num">07</div><div class="title">Business Cycles I — IS-MP</div><div class="desc">IS/MP shifts, multiplier, recession definition</div></a>
+    <a href="lecture8.html" class="lecture-card"><div class="num">08</div><div class="title">Business Cycles II — AD-IA-LR</div><div class="desc">Dynamic adjustment, supply & demand shocks</div></a>
+    <a href="lecture9.html" class="lecture-card"><div class="num">09</div><div class="title">Open Economy</div><div class="desc">IRP, exchange rates, fiscal vs monetary, fixed vs flex</div></a>
+    <a href="lecture10.html" class="lecture-card"><div class="num">10</div><div class="title">Debt Sustainability</div><div class="desc">Formula, Greek crisis, policy debates</div></a>
+    <a href="lecture11.html" class="lecture-card"><div class="num">11</div><div class="title">International Trade & Tariffs</div><div class="desc">Small/large economy, calculations, trade war</div></a>
+    <a href="lecture12.html" class="lecture-card"><div class="num">12</div><div class="title">Climate Change</div><div class="desc">SCC, carbon tax, cap-and-trade, CBAM</div></a>
+  </div>
+
+  <h2 class="section-title"><span class="emoji">📝</span>Practice Exams</h2>
+  <div class="grid-4">
+    <a href="exam2022.html" class="exam-card"><div class="year">2022</div><div class="info">23 Questions • Interactive Quiz</div></a>
+    <a href="exam2023.html" class="exam-card"><div class="year">2023</div><div class="info">20 Questions • Interactive Quiz</div></a>
+    <a href="exam2024.html" class="exam-card"><div class="year">2024</div><div class="info">23 Questions • Interactive Quiz</div></a>
+    <a href="exam2025.html" class="exam-card"><div class="year">2025</div><div class="info">25 Questions • Interactive Quiz</div></a>
+  </div>
+
+  <h2 class="section-title"><span class="emoji">🛠️</span>Quick Reference</h2>
+  <div class="grid-2">
+    <a href="formulas.html" class="lecture-card"><div class="num">📐</div><div class="title">Formula Cheat Sheet</div><div class="desc">All key formulas in one place</div></a>
+    <a href="traps.html" class="lecture-card"><div class="num">⚠️</div><div class="title">Common Traps & Article Facts</div><div class="desc">Don't lose easy points</div></a>
+  </div>
+</div>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0})">↑</button>
+<script>
+window.addEventListener('scroll',()=>{
+  const p=document.documentElement.scrollTop/(document.documentElement.scrollHeight-window.innerHeight)*100;
+  document.getElementById('progressBar').style.width=p+'%';
+  document.getElementById('backToTop').classList.toggle('show',window.scrollY>300);
+});
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="analytics-events.js"></script>
+</body>
+</html>

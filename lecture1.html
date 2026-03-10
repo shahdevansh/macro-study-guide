@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L1: GDP, National Accounts & Price Indices — MBA 201B</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav"><div class="nav-inner"><a href="index.html" class="nav-brand">📊 MBA 201B</a><div class="nav-links"><a href="lecture1.html" class="active">L1</a><a href="lecture2.html">L2</a><a href="lecture3.html">L3</a><a href="lecture4.html">L4</a><a href="lecture5.html">L5</a><a href="lecture6.html">L6</a><a href="lecture7.html">L7</a><a href="lecture8.html">L8</a><a href="lecture9.html">L9</a><a href="lecture10.html">L10</a><a href="lecture11.html">L11</a><a href="lecture12.html">L12</a><span class="sep">|</span><a href="exam2022.html">2022</a><a href="exam2023.html">2023</a><a href="exam2024.html">2024</a><a href="exam2025.html">2025</a><span class="sep">|</span><a href="formulas.html">📐</a><a href="traps.html">⚠️</a></div></div></nav>
+<div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Lecture 1</div>
+<div class="container">
+  <div class="page-header">
+    <h1>Lecture 1: GDP, National Accounts & Price Indices</h1>
+    <p class="subtitle">Understanding how we measure economic output, price levels, and exchange rates</p>
+  </div>
+
+  <div class="objectives"><h3>🎯 Learning Objectives</h3><ul>
+    <li>Define GDP and its components (C + I + G + NX)</li>
+    <li>Distinguish nominal vs real GDP and calculate GDP deflator</li>
+    <li>Compute price indices and inflation rates</li>
+    <li>Understand savings-investment framework and real interest rate determination</li>
+    <li>Calculate and interpret real exchange rates</li>
+  </ul></div>
+
+  <!-- ======== GDP BASICS ======== -->
+  <div class="concept-card" id="gdp-basics">
+    <h3>📦 What Counts in GDP?</h3>
+    <p>GDP = market value of all <strong>final</strong> goods and services <strong>produced within a country</strong> in a given period.</p>
+    <div class="formula-box"><span class="label">GDP Identity</span>Y = C + I + G + NX</div>
+    <ul>
+      <li><strong>C</strong> = Consumption (households)</li>
+      <li><strong>I</strong> = Investment (firms + residential)</li>
+      <li><strong>G</strong> = Government purchases</li>
+      <li><strong>NX</strong> = Net Exports (X − M)</li>
+    </ul>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> GDP is the scorecard for an entire economy's output. Imagine a bakery: we count every loaf sold (C), every new oven bought (I), every government-ordered cake (G), and every loaf exported minus flour imported (NX). We do NOT re-count flour that went into the loaf — that's intermediate, not final.
+    </div>
+
+    <div class="why-matters">
+      <strong>Why this matters:</strong> GDP is the single most important number in macroeconomics. Every policy debate — stimulus, austerity, trade — ultimately connects back to how it affects GDP. Getting the accounting right is the foundation for everything in this course.
+    </div>
+
+    <div class="warning-box"><div class="label">⚠️ Common Trap</div>
+      Resale of existing goods (e.g., buying a house built in 2019) does NOT count for current year GDP. Only NEW production counts. Unsold inventory DOES count (as investment).
+    </div>
+    <div class="tip-box"><div class="label">🔑 Exam Tip</div>
+      Services count! A law firm assisting a client IS production. Used goods transactions are NOT GDP. Government transfers (Social Security) are NOT G — only government purchases of goods/services.
+    </div>
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Counting stock market gains as GDP (financial transactions ≠ production)<br>
+      ❌ Forgetting that unsold inventory IS investment<br>
+      ❌ Confusing government transfers with government purchases (G)
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture4.html#solow">Growth Accounting (L4)</a>
+      <a href="lecture7.html#is-shifts">IS-MP Model (L7)</a>
+      <a href="lecture10.html#debt-formula">Debt Sustainability (L10)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2023.html#q17">2023 Q17: GDP accounting</a>
+      <a href="exam2022.html#q12">2022 Q12: GDP accounting</a>
+    </div>
+  </div>
+
+  <!-- ======== GDP DEFLATOR ======== -->
+  <div class="concept-card" id="gdp-deflator">
+    <h3>📊 GDP Deflator</h3>
+    <p>Measures overall price level of all domestically produced goods.</p>
+    <div class="formula-box"><span class="label">GDP Deflator</span>GDP Deflator = Nominal GDP / Real GDP</div>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> Imagine you measured your salary in gold coins. Nominal GDP is how many coins you earn; Real GDP is how many loaves of bread those coins can buy. The deflator converts between the two — it tells you how "inflated" the coin prices are relative to a base year.
+    </div>
+
+    <div class="example-box"><div class="label">📝 Worked Example</div>
+      Real GDP = $20.7T, Nominal GDP = $21.5T<br>
+      Deflator = 21.5 / 20.7 = <strong>1.04</strong> (prices are 4% above base year)
+    </div>
+
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Confusing GDP deflator with CPI — deflator covers ALL domestic goods (changing basket), CPI uses a FIXED basket<br>
+      ❌ Deflator includes exports but NOT imports; CPI includes imports but NOT exports
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span> <a href="lecture1.html#gdp-basics">GDP Basics</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture1.html#price-index">Price Indices</a>
+      <a href="lecture2.html#qtm">Quantity Theory of Money (L2)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2024.html#q19">2024 Q19: GDP deflator</a>
+    </div>
+  </div>
+
+  <!-- ======== PRICE INDEX ======== -->
+  <div class="concept-card" id="price-index">
+    <h3>📈 Price Indices & Inflation</h3>
+    <p>A price index uses a basket of goods with fixed weights to measure price changes.</p>
+    <div class="formula-box"><span class="label">Weighted Price Index</span>P = Σ(wᵢ × pᵢ)    where wᵢ = expenditure share of good i
+<br>Inflation = (P_new − P_old) / P_old × 100%</div>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> A price index is like tracking the cost of your weekly grocery list. You always buy 70% beer and 30% soju. If beer goes up 20% and soju goes up 29%, your "grocery inflation" isn't the average — it's weighted by how much you actually spend on each.
+    </div>
+
+    <div class="why-matters">
+      <strong>Why this matters:</strong> Price indices are how central banks decide monetary policy. If you can't measure inflation correctly, you can't fight it. The "reverse calculation" technique (solving for an unknown price change) appears almost every year on the exam.
+    </div>
+
+    <div class="example-box"><div class="label">📝 Worked Example (2024 Q4)</div>
+      Beer share = 0.7, Soju share = 0.3. Beer $5→$6, Soju $7→$9.<br>
+      P₂₀₂₂ = 0.7(5) + 0.3(7) = 5.60<br>
+      P₂₀₂₃ = 0.7(6) + 0.3(9) = 6.90<br>
+      Inflation = (6.90 − 5.60) / 5.60 = <strong>23.2%</strong>
+    </div>
+    <div class="example-box"><div class="label">📝 Reverse Calculation (2023 Q14)</div>
+      Cars share = 0.9, Pens = 0.1. Overall inflation = 3%, Cars up 5%.<br>
+      0.03 = 0.9(0.05) + 0.1(x) → 0.03 = 0.045 + 0.1x → x = −0.15 = <strong>−15%</strong>
+    </div>
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Forgetting to use expenditure SHARES (not quantities) as weights<br>
+      ❌ Calculating inflation as absolute change instead of percentage change<br>
+      ❌ Using new-period weights instead of base-period weights (Laspeyres uses fixed base weights)
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span> <a href="lecture1.html#gdp-basics">GDP Basics</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture2.html#qtm">Quantity Theory of Money (L2)</a>
+      <a href="lecture2.html#fisher">Fisher Equation (L2)</a>
+      <a href="lecture2.html#inflation-costs">Inflation Costs (L2)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2024.html#q4">2024 Q4: Price index calculation</a>
+      <a href="exam2023.html#q14">2023 Q14: Reverse price index</a>
+    </div>
+  </div>
+
+  <!-- ======== INTEREST RATES ======== -->
+  <div class="concept-card" id="interest-rates">
+    <h3>💰 Savings-Investment & Real Interest Rates</h3>
+    <p>The equilibrium real interest rate is determined by the intersection of savings supply and investment demand.</p>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> The savings-investment market works like any supply-demand market. Savers "supply" loanable funds (like selling apples), investors "demand" them (like buying apples). The "price" is the real interest rate. More savers = more supply = price (r) falls. More investment demand = price (r) rises.
+    </div>
+
+    <ul>
+      <li>↑ Savings (aging pop, more savers) → savings curve shifts right → <strong>lower r</strong></li>
+      <li>↑ Investment demand (tech boom) → demand shifts right → <strong>higher r</strong></li>
+      <li>↓ Investment + ↑ Consumption (anticipate boom) → savings left + investment right → <strong>higher r</strong></li>
+    </ul>
+    <div class="warning-box"><div class="label">⚠️ Why Are Rates Low/Negative?</div>
+      Proposed explanations: <strong>Aging populations</strong> (more saving), <strong>secular stagnation</strong> (low trend growth).<br>
+      NOT explanations: Low savings rate (→ high rates), Investor uncertainty (→ high rates).
+    </div>
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Saying "low savings rate" explains low interest rates — it's the OPPOSITE (low savings → less supply → higher r)<br>
+      ❌ Saying "investor uncertainty" lowers rates — uncertainty adds a risk premium, RAISING rates<br>
+      ❌ Confusing nominal vs real interest rates (use Fisher equation: r = i − π)
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span> <a href="lecture1.html#gdp-basics">GDP Basics (savings = Y − C − G)</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture2.html#fisher">Fisher Equation (L2)</a>
+      <a href="lecture7.html#is-shifts">IS Curve (L7)</a>
+      <a href="lecture10.html#debt-formula">Debt Sustainability (L10)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2025.html#q4">2025 Q4: NOT explanations for low rates</a>
+      <a href="exam2023.html#q18">2023 Q18: Savings-investment</a>
+      <a href="exam2022.html#q13">2022 Q13: Aging & interest rates</a>
+    </div>
+  </div>
+
+  <!-- ======== REAL EXCHANGE RATE ======== -->
+  <div class="concept-card" id="real-exchange-rate">
+    <h3>🌍 Real Exchange Rate</h3>
+    <p>Measures the relative price of domestic vs foreign goods.</p>
+    <div class="formula-box"><span class="label">Real Exchange Rate</span>RER = (e × P*) / P     where e = nominal rate (foreign per domestic)
+<br>RER > 1 → domestic goods more expensive than foreign</div>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> Imagine comparing Big Mac prices. If a Big Mac costs $5 in the US and ¥500 in Japan, and the exchange rate is 100 ¥/$, then RER = (100 × 500/100) / 5 = 1. Goods cost the same. If RER > 1, US goods are pricier — your dollar buys more abroad than at home.
+    </div>
+
+    <div class="why-matters">
+      <strong>Why this matters:</strong> The real exchange rate determines trade competitiveness. It's how we compare living standards across countries (PPP GDP) and understand why some countries' GDP looks very different depending on whether you use market rates or PPP.
+    </div>
+
+    <p><strong>PPP GDP vs Real GDP:</strong> If RER > 1 (goods expensive), PPP-adjusted GDP will be <em>lower</em> than market-rate GDP because PPP corrects for the high prices.</p>
+    <div class="example-box"><div class="label">📝 Example: Norway (RER > 1)</div>
+      PPP GDP = $67K (adjusted down), Real GDP = $89K (market rate).<br>
+      Compatible: nominal exchange rate doesn't fully offset price differences.
+    </div>
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Confusing RER > 1 direction — RER > 1 means DOMESTIC goods are expensive (not cheap)<br>
+      ❌ Thinking PPP GDP should always be higher than market GDP — depends on the country
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span> <a href="lecture1.html#price-index">Price Indices</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture9.html#exchange-effects">Exchange Rate Effects (L9)</a>
+      <a href="lecture9.html#irp">Interest Rate Parity (L9)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2024.html#q23">2024 Q23: Real exchange rate</a>
+    </div>
+  </div>
+</div>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0})">↑</button>
+<script>
+window.addEventListener('scroll',()=>{const p=document.documentElement.scrollTop/(document.documentElement.scrollHeight-window.innerHeight)*100;document.getElementById('progressBar').style.width=p+'%';document.getElementById('backToTop').classList.toggle('show',window.scrollY>300);});
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="analytics-events.js"></script>
+</body></html>

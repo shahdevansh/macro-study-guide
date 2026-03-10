@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final 2025 — MBA 201B Macro Study Guide</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">📊 MBA 201B</a>
+    <div class="nav-links">
+      <a href="lecture1.html">L1</a><a href="lecture2.html">L2</a><a href="lecture3.html">L3</a>
+      <a href="lecture4.html">L4</a><a href="lecture5.html">L5</a><a href="lecture6.html">L6</a>
+      <a href="lecture7.html">L7</a><a href="lecture8.html">L8</a><a href="lecture9.html">L9</a>
+      <a href="lecture10.html">L10</a><a href="lecture11.html">L11</a><a href="lecture12.html">L12</a>
+      <span class="sep">|</span>
+      <a href="exam2022.html">2022</a><a href="exam2023.html">2023</a>
+      <a href="exam2024.html">2024</a><a href="exam2025.html" class="active">2025</a>
+      <span class="sep">|</span>
+      <a href="formulas.html">📐</a><a href="traps.html">⚠️</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="page-header">
+    <h1>Final Exam 2025</h1>
+    <p class="subtitle">25 questions — test yourself on the full course</p>
+    <div class="badge">Interactive Quiz</div>
+  </div>
+
+  <div class="score-bar" id="scoreBar">
+    <div><span class="score" id="scoreNum">0</span><span class="total"> / 25 correct</span></div>
+    <div class="progress-fill"><div class="progress-fill-inner" id="scoreFill" style="width:0%"></div></div>
+    <button class="reset-btn" onclick="resetQuiz()">↻ Reset</button>
+  </div>
+
+  <div id="quizContainer"></div>
+
+  <div class="review-summary" id="reviewSummary" style="display:none">
+    <h3>📋 Results Summary</h3>
+    <p style="color:var(--text-muted);margin-bottom:1rem" id="reviewSubtitle"></p>
+    <div id="reviewList"></div>
+  </div>
+</div>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0})">↑</button>
+
+<script>
+const questions = [
+  {id:1, text:"If the interest rate in Indonesia, a small open economy with a floating exchange rate, is 5% and in the rest of the world is 3%, which of the following statements are true? Assume there is no risk premium.", type:"one",
+    options:[{label:"A",text:"We expect the rest of the world to raise their interest rates to 5%."},{label:"B",text:"We expect the Indonesian Rupiah to depreciate."},{label:"C",text:"We expect the Indonesian Rupiah to appreciate."},{label:"D",text:"We expect there to be a currency crisis in Indonesia soon."}],
+    correct:["C"], explanation:"From IRP: Δe = r − r* = 5% − 3% = +2% > 0, so the Rupiah is expected to appreciate.", concept:"Open Economy — IRP", conceptLink:"lecture9.html#irp"},
+  {id:2, text:"Empirical evidence suggests that, in the long-run, the US job separation rate is about 5% per month and the rate of job finding is roughly 45% per month. What is the corresponding steady-state employment rate?", type:"one",
+    options:[{label:"A",text:"95%"},{label:"B",text:"10%"},{label:"C",text:"90%"},{label:"D",text:"5%"}],
+    correct:["C"], explanation:"U/LF = s/(s+f) = 0.05/(0.05+0.45) = 0.05/0.50 = 10%. Employment rate = 100% − 10% = 90%.", concept:"Labor — Steady-State Unemployment", conceptLink:"lecture5.html#steady-state"},
+  {id:3, text:"How is a recession defined?", type:"one",
+    options:[{label:"A",text:"Whenever employment and output both decrease."},{label:"B",text:"A period after a trough and before a peak of economic activity."},{label:"C",text:"Two consecutive quarters of negative output growth."},{label:"D",text:"A period after a peak and before a trough of economic activity."}],
+    correct:["D"], explanation:"A recession is defined as the period from a peak to a trough of economic activity.", concept:"Business Cycles — Recession Definition", conceptLink:"lecture7.html#recession-def"},
+  {id:4, text:"Which of the following are NOT proposed explanations for persistently low or negative interest rates in global markets, as observed in countries like Germany?", type:"two",
+    options:[{label:"A",text:"A low savings rate."},{label:"B",text:"Aging populations."},{label:"C",text:"A downward shift in underlying trend growth (\"secular stagnation\")."},{label:"D",text:"Increasing investor uncertainty."}],
+    correct:["A","D"], explanation:"A low savings rate would push rates UP (less supply of loanable funds). Investor uncertainty also pushes rates UP (risk premium). Aging populations and secular stagnation are actual proposed explanations for low rates.", concept:"GDP & Interest Rates", conceptLink:"lecture1.html#interest-rates"},
+  {id:5, text:"According to the article 'New research counts the costs of the Sino-American trade war', what was one key finding?", type:"one",
+    options:[{label:"A",text:"US tariffs on Chinese imports had no effects."},{label:"B",text:"American importers bore more than 90% of the cost."},{label:"C",text:"American importers bore less than 10% of the cost."},{label:"D",text:"American importers bore about 50% of the cost."}],
+    correct:["B"], explanation:"The article found that American importers bore more than 90% of the cost of tariffs on Chinese goods.", concept:"International Trade", conceptLink:"lecture11.html#trade-war"},
+  {id:6, text:"If the marginal propensity to consume is 0.4 and the government spends $12 million on infrastructure, how much does output change by? Assume real interest rate doesn't change.", type:"one",
+    options:[{label:"A",text:"Falls by $4.8 million."},{label:"B",text:"Rises by $12 million."},{label:"C",text:"Rises by $20 million."},{label:"D",text:"Falls by $16.8 million."}],
+    correct:["C"], explanation:"Multiplier = 1/(1−MPC) = 1/(1−0.4) = 1/0.6 = 5/3. ΔY = 12 × 5/3 = $20 million.", concept:"IS-MP — Fiscal Multiplier", conceptLink:"lecture7.html#multiplier"},
+  {id:7, text:"What is a major consequence of a stronger US dollar on international trade?", type:"one",
+    options:[{label:"A",text:"It makes American exports more expensive and reduces demand for them."},{label:"B",text:"It lowers the cost of American imports and boosts the trade surplus."},{label:"C",text:"It makes foreign debt easier to repay for emerging economies."},{label:"D",text:"Because of the law of one price, the strength of the dollar doesn't have any major consequences."}],
+    correct:["A"], explanation:"A stronger dollar (appreciation) makes US exports more expensive for foreigners, reducing demand for American goods abroad.", concept:"Open Economy — Exchange Rate Effects", conceptLink:"lecture9.html#exchange-effects"},
+  {id:8, text:"How does Quantitative Tightening affect the macroeconomy?", type:"two",
+    options:[{label:"A",text:"By reducing its balance sheet through the sale of assets such as 3-Month Treasury Bills (T-Bills), the Fed increases supply in secondary markets, depressing asset prices and weakening the balance sheets of investors and firms, thereby cooling the economy."},{label:"B",text:"By reducing its balance sheet through sale of MBS, depressing their price and weakening balance sheets of institutions that hold them."},{label:"C",text:"By selling long-term assets or allowing them to mature, the Fed withdraws reserves from banks, raising long-term interest rates and reducing lending."},{label:"D",text:"By selling short-term assets or allowing them to mature, the Fed withdraws reserves from the banking system, reducing liquidity and raising short-term interest rates, which in turn slows economic activity."}],
+    correct:["B","C"], explanation:"QT targets long-term assets (MBS, Treasury bonds), NOT T-Bills or short-term assets. It reduces bank reserves, raises long-term interest rates, and depresses prices of assets like MBS.", concept:"Central Banks — QT", conceptLink:"lecture3.html#qt"},
+  {id:9, text:"Which statements about hyperinflation are true?", type:"one",
+    options:[{label:"A",text:"Hyperinflation occurs when governments print money to finance spending because they cannot raise sufficient revenue through taxes."},{label:"B",text:"High money growth is the ultimate cause of hyperinflation."},{label:"C",text:"Price controls imposed by governments during hyperinflation help stabilize the economy."},{label:"D",text:"Hyperinflation is primarily caused by temporary shocks."}],
+    correct:["A"], explanation:"The ultimate cause of hyperinflation is fiscal failure — governments can't raise taxes so they print money. B is wrong (money growth is the proximate cause, not ultimate). C is wrong (price controls cause shortages). D is wrong.", concept:"Inflation — Hyperinflation", conceptLink:"lecture2.html#hyperinflation"},
+  {id:10, text:"Which of the following are NOT correct?", type:"two",
+    options:[{label:"A",text:"If the Fed thinks rates should be lower for all levels of output, MP shifts right."},{label:"B",text:"If the Fed thinks rates should be lower for all levels of output, AD shifts right."},{label:"C",text:"Lower interest rates raising investment corresponds to a shift right of MP."},{label:"D",text:"Higher inflation shifts the IS curve left."}],
+    correct:["C","D"], explanation:"C is wrong: lower rates raising investment is a movement ALONG the IS curve, not a shift of MP. D is wrong: higher inflation shifts the MP curve (Fed reacts), not the IS curve.", concept:"IS-MP — Shifts vs Movements", conceptLink:"lecture7.html#is-shifts"},
+  {id:11, text:"Compared to a closed economy, which is true for a small open economy with flexible exchange rate?", type:"one",
+    options:[{label:"A",text:"Monetary policy has larger stimulative effect while fiscal has smaller."},{label:"B",text:"Both have larger effects."},{label:"C",text:"Both have smaller effects."},{label:"D",text:"Monetary smaller, fiscal larger."}],
+    correct:["A"], explanation:"The exchange rate channel amplifies monetary policy (depreciation → ↑NX) and mutes fiscal policy (appreciation → ↓NX).", concept:"Open Economy — Policy Effectiveness", conceptLink:"lecture9.html#policy-table"},
+  {id:12, text:"When a large open economy introduces a tariff, which is correct?", type:"one",
+    options:[{label:"A",text:"It lowers the world price of the good because domestic demand has fallen."},{label:"B",text:"It raises the world price."},{label:"C",text:"The large economy is necessarily hurt."},{label:"D",text:"Supply curve shifts left."}],
+    correct:["A"], explanation:"When a large economy imposes a tariff, it reduces its demand for the imported good on world markets, pushing the world price down.", concept:"Trade — Large Economy Tariffs", conceptLink:"lecture11.html#large-tariff"},
+  {id:13, text:"Which statement about the US budget deficit/surplus is correct?", type:"one",
+    options:[{label:"A",text:"US has had surplus most years since 1980."},{label:"B",text:"A US budget surplus acts to lower the stock of debt."},{label:"C",text:"COVID deficit was smaller than average."},{label:"D",text:"China owns more US debt than any foreign country."}],
+    correct:["B"], explanation:"A surplus mechanically lowers the debt stock. The US has had deficits most years since 1980. COVID deficit was historically huge. Japan holds more US debt than China.", concept:"Debt Sustainability", conceptLink:"lecture10.html#budget"},
+  {id:14, text:"Suppose the US permanently eliminates sales tax. Short-run outcome in IS-MP?", type:"one",
+    options:[{label:"A",text:"Rate decreases, output increases."},{label:"B",text:"Rate decreases, output decreases."},{label:"C",text:"Rate increases, output increases."},{label:"D",text:"Rate increases, output decreases."}],
+    correct:["C"], explanation:"Tax cut → more disposable income → more consumption → IS shifts right → both r and Y increase in the short run.", concept:"IS-MP — Shifts", conceptLink:"lecture7.html#is-shifts"},
+  {id:15, text:"Which statements are true?", type:"two",
+    options:[{label:"A",text:"Raising retirement age could make debt more sustainable."},{label:"B",text:"Increasing tax rate on labor income will unambiguously lower debt-to-GDP."},{label:"C",text:"Fiscal multiplier above 1 means increased spending brings down debt-to-GDP."},{label:"D",text:"Aging population doesn't unambiguously make debt unsustainable."}],
+    correct:["A","D"], explanation:"B is wrong — higher taxes may hurt growth, offsetting revenue gains. C is wrong — even with multiplier >1, do the math: 110/511 > 100/500, so debt-to-GDP can still rise. A and D are correct.", concept:"Debt — Policy Debates", conceptLink:"lecture10.html#policy-debates"},
+  {id:16, text:"WSJ 'Low-Wage Workers' — what led to wage gains for low-income workers during/after COVID?", type:"one",
+    options:[{label:"A",text:"Job losses + government relief → held out for better jobs → tight labor → job-switching → wage gains."},{label:"B",text:"Inflation pushed up wages across industries."},{label:"C",text:"Rehiring at higher wages + tighter market."},{label:"D",text:"Stay-at-home orders increased demand for services."}],
+    correct:["A"], explanation:"Government relief programs enabled workers to hold out for better-paying jobs. The resulting tight labor market and job-switching drove wage gains for low-income workers.", concept:"Labor — COVID Wages", conceptLink:"lecture6.html#covid-wages"},
+  {id:17, text:"The Social Cost of Carbon (SCC) is:", type:"one",
+    options:[{label:"A",text:"Deadweight losses from carbon taxes."},{label:"B",text:"PV of total future societal cost of producing a ton of carbon today."},{label:"C",text:"Lost profits from greener tech."},{label:"D",text:"Induced emissions from carbon leakage."}],
+    correct:["B"], explanation:"The SCC is defined as the present value of the total future societal cost of emitting one additional ton of carbon today.", concept:"Climate — SCC", conceptLink:"lecture12.html#scc"},
+  {id:18, text:"Small open economy, floating rate, overheating, CB implements contractionary monetary policy. In IS-MP-IRP:", type:"one",
+    options:[{label:"A",text:"Nothing happens."},{label:"B",text:"MP down, exchange rate depreciates, IS right."},{label:"C",text:"MP up, exchange rate appreciates, IS left."},{label:"D",text:"MP up, IS doesn't move."}],
+    correct:["C"], explanation:"Contractionary → MP shifts up → higher r → currency appreciates (IRP) → exports fall, imports rise → NX falls → IS shifts left. Double contraction.", concept:"Open Economy — Monetary Policy", conceptLink:"lecture9.html#monetary-open"},
+  {id:19, text:"Which is true about trade deficits?", type:"one",
+    options:[{label:"A",text:"Surplus country always grows faster."},{label:"B",text:"Tariffs eliminate trade deficits."},{label:"C",text:"US deficit due to unfair practices."},{label:"D",text:"Trade deficit increases as currency appreciates."}],
+    correct:["D"], explanation:"Appreciation → exports become expensive for foreigners, imports become cheap → trade deficit widens.", concept:"Trade — Trade Balance", conceptLink:"lecture11.html#trade-balance"},
+  {id:20, text:"Surprise negative inflation shock. Dynamic response in AD-IA-LR?", type:"one",
+    options:[{label:"A",text:"Inflation falls, Fed lowers r, output above potential temporarily, returns to equilibrium."},{label:"B",text:"Inflation falls, Fed raises r, output below potential."},{label:"C",text:"Fed doesn't respond, output below potential."},{label:"D",text:"Fed doesn't respond, output above potential."}],
+    correct:["A"], explanation:"Negative inflation shock → Fed sees lower inflation → lowers rates (moves along MP) → output goes above potential → inflation gradually picks up → economy returns to original equilibrium.", concept:"AD-IA-LR — Dynamic Adjustment", conceptLink:"lecture8.html#dynamics"},
+  {id:21, text:"Card-Krueger minimum wage study — what explains no employment decline?", type:"one",
+    options:[{label:"A",text:"Monopsony power — employers set wages below competitive level, min wage increase moves closer to equilibrium."},{label:"B",text:"Full pass-through to consumers."},{label:"C",text:"Firms replaced workers with machines."},{label:"D",text:"Min wage always boosts employment."}],
+    correct:["A"], explanation:"Monopsony power means employers have market power to set wages below the competitive level. A minimum wage increase moves wages closer to the competitive equilibrium, so employment can actually increase.", concept:"Labor — Minimum Wage", conceptLink:"lecture5.html#min-wage"},
+  {id:22, text:"Rogoff on China — policy recommendation for sustainable growth?", type:"one",
+    options:[{label:"A",text:"Infrastructure investment indefinitely."},{label:"B",text:"Focus on domestic savings."},{label:"C",text:"Complement infrastructure with TFP-enhancing policies."},{label:"D",text:"Discourage foreign investment."}],
+    correct:["C"], explanation:"Capital accumulation alone has diminishing returns. Rogoff argues China needs to complement infrastructure investment with policies that improve Total Factor Productivity (TFP).", concept:"Growth — TFP", conceptLink:"lecture4.html#tfp"},
+  {id:23, text:"Tariff by small open economy — which effects relative to free trade?", type:"two",
+    options:[{label:"A",text:"Increases imports."},{label:"B",text:"Raises domestic price and lowers domestic equilibrium quantity demanded."},{label:"C",text:"Benefits domestic consumers."},{label:"D",text:"Benefits domestic producers."}],
+    correct:["B","D"], explanation:"A tariff raises the domestic price (lowering quantity demanded by consumers) and benefits domestic producers who can sell at the higher price. It harms consumers and reduces imports.", concept:"Trade — Tariff Effects", conceptLink:"lecture11.html#tariff-effects"},
+  {id:24, text:"Which makes it harder to sustain debt?", type:"two",
+    options:[{label:"A",text:"Higher interest rate on debt."},{label:"B",text:"Lower growth rate."},{label:"C",text:"Smaller government deficit."},{label:"D",text:"More exports."}],
+    correct:["A","B"], explanation:"The debt sustainability formula shows that higher r (interest rate) and lower g (growth rate) both increase the debt burden. A larger (r − g) makes debt harder to sustain.", concept:"Debt — Sustainability Formula", conceptLink:"lecture10.html#debt-formula"},
+  {id:25, text:"China Shock — primary labor market effect on US wage inequality?", type:"one",
+    options:[{label:"A",text:"Increased demand for low-skilled, raising wages."},{label:"B",text:"Reduced college wage premium."},{label:"C",text:"Job losses in manufacturing → lower wages for non-college → rising inequality."},{label:"D",text:"Uniform wage decline."}],
+    correct:["C"], explanation:"The China Shock led to job losses concentrated in manufacturing, which disproportionately employed non-college workers. This pushed down their wages, widening inequality.", concept:"Labor — China Shock", conceptLink:"lecture6.html#china-shock"}
+];
+
+// Quiz engine
+let score = 0, answered = 0, results = [];
+const container = document.getElementById('quizContainer');
+
+function renderQuiz() {
+  container.innerHTML = '';
+  questions.forEach(q => {
+    const div = document.createElement('div');
+    div.className = 'question-card';
+    div.id = 'q' + q.id;
+    div.innerHTML = `
+      <div class="q-header">
+        <div class="q-num">${q.id}</div>
+        <span class="q-type">${q.type === 'one' ? 'Select one' : 'Select two'}</span>
+      </div>
+      <div class="q-text">${q.text}</div>
+      <div class="options" data-qid="${q.id}">
+        ${q.options.map(o => `<button class="option-btn" data-label="${o.label}" onclick="handleOption(${q.id},'${o.label}',this)">${o.label}. ${o.text}</button>`).join('')}
+      </div>
+      ${q.type === 'two' ? `<button class="submit-two-btn" id="submit-${q.id}" style="display:none" disabled onclick="submitTwo(${q.id})">Submit Answer</button>` : ''}
+      <div class="explanation" id="exp-${q.id}"></div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+const selections = {};
+function handleOption(qid, label, btn) {
+  const q = questions.find(x => x.id === qid);
+  const card = document.getElementById('q' + qid);
+  if (card.classList.contains('correct') || card.classList.contains('incorrect')) return;
+
+  if (q.type === 'one') {
+    checkAnswer(qid, [label]);
+  } else {
+    if (!selections[qid]) selections[qid] = [];
+    const idx = selections[qid].indexOf(label);
+    if (idx > -1) { selections[qid].splice(idx, 1); btn.classList.remove('selected'); }
+    else { if (selections[qid].length < 2) { selections[qid].push(label); btn.classList.add('selected'); } }
+    const submitBtn = document.getElementById('submit-' + qid);
+    submitBtn.style.display = selections[qid].length > 0 ? 'inline-block' : 'none';
+    submitBtn.disabled = selections[qid].length !== 2;
+  }
+}
+
+function submitTwo(qid) { checkAnswer(qid, selections[qid]); }
+
+function checkAnswer(qid, chosen) {
+  const q = questions.find(x => x.id === qid);
+  const card = document.getElementById('q' + qid);
+  const isCorrect = chosen.length === q.correct.length && chosen.every(c => q.correct.includes(c));
+
+  card.querySelectorAll('.option-btn').forEach(btn => {
+    btn.classList.add('disabled');
+    const lbl = btn.dataset.label;
+    if (q.correct.includes(lbl)) btn.classList.add('correct-answer');
+    else if (chosen.includes(lbl)) btn.classList.add('wrong-answer');
+  });
+
+  const submitBtn = document.getElementById('submit-' + qid);
+  if (submitBtn) submitBtn.style.display = 'none';
+
+  card.classList.add(isCorrect ? 'correct' : 'incorrect');
+  if (isCorrect) score++;
+  answered++;
+  results.push({id: qid, correct: isCorrect, concept: q.concept, conceptLink: q.conceptLink});
+
+  const exp = document.getElementById('exp-' + qid);
+  exp.innerHTML = `
+    <div class="result ${isCorrect ? 'pass' : 'fail'}">${isCorrect ? '✅ Correct!' : '❌ Incorrect — Answer: ' + q.correct.join(', ')}</div>
+    <div class="exp-text">${q.explanation}</div>
+    <a class="concept-link" href="${q.conceptLink}">📖 ${q.concept}</a>
+  `;
+  exp.classList.add('show');
+  updateScore();
+  if (answered === questions.length) showSummary();
+}
+
+function updateScore() {
+  document.getElementById('scoreNum').textContent = score;
+  document.getElementById('scoreFill').style.width = (answered / questions.length * 100) + '%';
+}
+
+function showSummary() {
+  const summary = document.getElementById('reviewSummary');
+  summary.style.display = 'block';
+  document.getElementById('reviewSubtitle').textContent = `You scored ${score} / ${questions.length} (${Math.round(score/questions.length*100)}%)`;
+  const missed = results.filter(r => !r.correct);
+  const list = document.getElementById('reviewList');
+  if (missed.length === 0) {
+    list.innerHTML = '<p style="color:var(--green);font-weight:600">🎉 Perfect score! You nailed every question.</p>';
+  } else {
+    list.innerHTML = missed.map(m => `
+      <div class="review-item">
+        <span style="color:var(--red)">Q${m.id} — ${m.concept}</span>
+        <a href="${m.conceptLink}">Review →</a>
+      </div>
+    `).join('');
+  }
+}
+
+function resetQuiz() {
+  score = 0; answered = 0; results = [];
+  Object.keys(selections).forEach(k => delete selections[k]);
+  document.getElementById('reviewSummary').style.display = 'none';
+  updateScore();
+  renderQuiz();
+  window.scrollTo({top: 0});
+}
+
+renderQuiz();
+
+// Scroll handlers
+window.addEventListener('scroll', () => {
+  const p = document.documentElement.scrollTop / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('progressBar').style.width = p + '%';
+  document.getElementById('backToTop').classList.toggle('show', window.scrollY > 300);
+});
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="analytics-events.js"></script>
+</body>
+</html>

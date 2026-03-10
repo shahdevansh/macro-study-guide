@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L9: Open Economy — MBA 201B</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav"><div class="nav-inner"><a href="index.html" class="nav-brand">📊 MBA 201B</a><div class="nav-links"><a href="lecture1.html">L1</a><a href="lecture2.html">L2</a><a href="lecture3.html">L3</a><a href="lecture4.html">L4</a><a href="lecture5.html">L5</a><a href="lecture6.html">L6</a><a href="lecture7.html">L7</a><a href="lecture8.html">L8</a><a href="lecture9.html" class="active">L9</a><a href="lecture10.html">L10</a><a href="lecture11.html">L11</a><a href="lecture12.html">L12</a><span class="sep">|</span><a href="exam2022.html">2022</a><a href="exam2023.html">2023</a><a href="exam2024.html">2024</a><a href="exam2025.html">2025</a><span class="sep">|</span><a href="formulas.html">📐</a><a href="traps.html">⚠️</a></div></div></nav>
+<div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Lecture 9</div>
+<div class="container">
+  <div class="page-header">
+    <h1>Lecture 9: Open Economy</h1>
+    <p class="subtitle">IRP, exchange rates, policy effectiveness table, fixed vs flexible</p>
+  </div>
+
+  <div class="prerequisites"><h3>🔗 Prerequisites</h3><ul>
+    <li><a href="lecture7.html#is-shifts">L7: IS-MP Model</a> — NX component of IS, monetary/fiscal policy</li>
+    <li><a href="lecture7.html#mp-shifts">L7: MP Curve Shifts</a> — how Fed actions translate to rate changes</li>
+    <li><a href="lecture3.html#currency-tools">L3: Currency Tools</a> — how central banks manage exchange rates</li>
+    <li><a href="lecture1.html#real-exchange-rate">L1: Real Exchange Rate</a> — measuring competitiveness</li>
+  </ul></div>
+
+  <div class="objectives"><h3>🎯 Learning Objectives</h3><ul>
+    <li>Apply Interest Rate Parity (IRP) to predict currency movements</li>
+    <li>Trace exchange rate effects on trade and output</li>
+    <li>Compare policy effectiveness under fixed vs flexible exchange rates</li>
+    <li>Analyze monetary policy spillovers across countries</li>
+  </ul></div>
+
+  <!-- ======== IRP ======== -->
+  <div class="concept-card" id="irp">
+    <h3>💱 Interest Rate Parity (IRP)</h3>
+    <div class="formula-box"><span class="label">IRP Condition</span>Δe = r − r* + θ
+<br>Δe > 0 → domestic currency APPRECIATES
+<br>where θ = risk premium (higher θ → depreciation)</div>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> Imagine two savings accounts: one in Indonesia (5%) and one in the US (3%). Everyone wants the Indonesian one for higher returns, so they buy Indonesian Rupiah to deposit there. This rush of demand APPRECIATES the Rupiah. IRP says the currency movement offsets the interest rate difference, so returns equalize. Higher r → money flows in → appreciation.
+    </div>
+
+    <div class="example-box"><div class="label">📝 Indonesia (2025 Q1)</div>
+      r = 5%, r* = 3%, θ = 0. Δe = 5% − 3% = +2% → Rupiah <strong>appreciates</strong>.
+    </div>
+    <div class="example-box"><div class="label">📝 Risk Premium Increase (2024 Q1, Chile 2022)</div>
+      S&P downgrades Uganda → θ↑ → depreciation → NX↑ → IS right → output UP.<br>
+      Chile instability → θ↑ → peso depreciates → NX↑ → expansion.
+    </div>
+    <div class="tip-box"><div class="label">🔑 Memory Aid</div>
+      Higher r → currency APPRECIATES (money flows in seeking higher returns)<br>
+      Higher θ (risk) → currency DEPRECIATES (money flows out avoiding risk)<br>
+      <strong>r pulls money IN, θ pushes money OUT.</strong>
+    </div>
+
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Getting the direction wrong: higher r = appreciation (not depreciation)<br>
+      ❌ Forgetting the risk premium θ — it can reverse the effect of interest rate differentials<br>
+      ❌ Confusing "expected appreciation" with "current appreciation"
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture2.html#fisher">Fisher Equation (L2)</a>
+      <a href="lecture3.html#currency-tools">Currency Tools (L3)</a>
+      <a href="lecture1.html#real-exchange-rate">Real Exchange Rate (L1)</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture9.html#exchange-effects">Exchange Rate Effects</a>
+      <a href="lecture9.html#monetary-open">Open Economy Monetary Policy</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2025.html#q1">2025 Q1: IRP — Indonesia</a>
+      <a href="exam2024.html#q1">2024 Q1: Credit downgrade</a>
+      <a href="exam2022.html#q20">2022 Q20: Chile risk premium</a>
+    </div>
+  </div>
+
+  <!-- ======== EXCHANGE EFFECTS ======== -->
+  <div class="concept-card" id="exchange-effects">
+    <h3>💪 Exchange Rate Effects</h3>
+    <table>
+      <tr><th>Currency</th><th>Exports</th><th>Imports</th><th>NX</th><th>Trade Balance</th></tr>
+      <tr><td><strong>Appreciates</strong></td><td>More expensive</td><td>Cheaper</td><td>↓</td><td>Deficit ↑</td></tr>
+      <tr><td><strong>Depreciates</strong></td><td>Cheaper</td><td>More expensive</td><td>↑</td><td>Surplus ↑</td></tr>
+    </table>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> If the dollar strengthens, American products become like luxury goods abroad — foreigners can't afford as many US exports. Meanwhile, foreign goods are on "sale" for Americans — imports surge. It's like your salary doubling but only in a foreign country: great for buying foreign stuff, terrible for selling to foreigners.
+    </div>
+
+    <p>Appreciation also means: <strong>fewer</strong> domestic currency units needed to buy foreign currency.</p>
+
+    <div class="why-matters">
+      <strong>Why this matters:</strong> Exchange rate effects are the mechanism through which monetary policy gets amplified in open economies and fiscal policy gets muted. This table is the bridge between IRP and the policy effectiveness table.
+    </div>
+
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Saying appreciation helps exports (it makes them MORE expensive for foreigners)<br>
+      ❌ Confusing the direction: appreciation = your currency buys MORE foreign currency<br>
+      ❌ Forgetting that exchange rate effects work through NX → IS shifts
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture9.html#irp">IRP</a>
+      <a href="lecture1.html#real-exchange-rate">Real Exchange Rate (L1)</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture9.html#policy-table">Policy Effectiveness Table</a>
+      <a href="lecture11.html#trade-balance">Trade Deficits (L11)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2025.html#q7">2025 Q7: Strong dollar effects</a>
+      <a href="exam2024.html#q17">2024 Q17: Appreciation</a>
+    </div>
+  </div>
+
+  <!-- ======== POLICY TABLE ======== -->
+  <div class="concept-card" id="policy-table">
+    <h3>📋 Policy Effectiveness Table</h3>
+    <table>
+      <tr><th></th><th>Flexible Exchange Rate</th><th>Fixed Exchange Rate</th></tr>
+      <tr><td><strong>Monetary Policy</strong></td><td>✅ MORE effective (depreciation amplifies via NX)</td><td>❌ Ineffective (CB must maintain peg)</td></tr>
+      <tr><td><strong>Fiscal Policy</strong></td><td>❌ LESS effective (appreciation offsets via NX)</td><td>✅ MORE effective (CB accommodates)</td></tr>
+    </table>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> Under flexible rates, the exchange rate is your ally for monetary policy but your enemy for fiscal policy. Cut rates → currency depreciates → exports boom → double the stimulus! But increase spending → rates rise → currency appreciates → exports fall → partially cancels the stimulus. Under fixed rates, the exchange rate can't move, so these amplification/dampening effects disappear.
+    </div>
+
+    <div class="tip-box"><div class="label">🔑 Key Insight</div>
+      <strong>Flexible rate</strong>: Monetary amplified, Fiscal muted.<br>
+      <strong>Fixed rate</strong>: Fiscal amplified, Monetary impossible.<br>
+      Compared to closed economy: monetary LARGER, fiscal SMALLER under flexible rates.
+    </div>
+
+    <div class="why-matters">
+      <strong>Why this matters:</strong> This is the Mundell-Fleming result — one of the most important in international macro. It tells policymakers which tools actually work depending on their exchange rate regime. Countries with fixed rates can't use monetary policy independently; countries with flexible rates get more bang from monetary policy.
+    </div>
+
+    <div class="example-box"><div class="label">📝 Step-by-Step: Using the Policy Table</div>
+      1. Identify the exchange rate regime (fixed or flexible?)<br>
+      2. Identify the policy type (monetary or fiscal?)<br>
+      3. Look up the table for effectiveness<br>
+      4. Trace the mechanism: Policy → rate change → IRP → exchange rate → NX → IS shift
+    </div>
+
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Saying fiscal policy is MORE effective under flexible rates (it's LESS effective — appreciation offsets)<br>
+      ❌ Forgetting that monetary policy is IMPOSSIBLE under fixed rates (CB must maintain peg)<br>
+      ❌ Not seeing that the exchange rate channel is what creates the difference vs closed economy
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture7.html#is-shifts">IS-MP Model (L7)</a>
+      <a href="lecture9.html#irp">IRP</a>
+      <a href="lecture9.html#exchange-effects">Exchange Rate Effects</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture9.html#fixed-rate">Fixed Exchange Rate Analysis</a>
+      <a href="lecture10.html#debt-formula">Debt & Policy Constraints (L10)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2025.html#q11">2025 Q11: Policy effectiveness</a>
+      <a href="exam2024.html#q5">2024 Q5: Stimulate economy</a>
+      <a href="exam2023.html#q4">2023 Q4: Policy table</a>
+    </div>
+  </div>
+
+  <!-- ======== MONETARY OPEN ======== -->
+  <div class="concept-card" id="monetary-open">
+    <h3>🔧 Monetary Policy in Open Economy</h3>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> In an open economy, monetary policy has a "second punch." The Fed cuts rates → direct effect: cheaper borrowing → more investment. PLUS indirect effect: dollar depreciates → exports become cheaper → foreigners buy more US goods → NX rises → IS shifts right. Two punches instead of one. But the foreign country takes that second punch — their exports get more expensive.
+    </div>
+
+    <h4>Contractionary (2025 Q18):</h4>
+    <p>CB raises rates → MP up → r↑ → currency appreciates (IRP) → NX↓ → IS shifts LEFT.</p>
+    <p><strong>"Double contraction"</strong> — both the rate increase and the exchange rate effect reduce output.</p>
+
+    <h4>Expansionary (2024 Q9):</h4>
+    <p>Fed lowers rates → USD depreciates → US NX↑ (but foreign NX↓) → IS shifts right domestically.<br>
+    <strong>Spillover:</strong> foreign countries see output DECREASE (their NX falls).</p>
+
+    <h4>Foreign Rate Change (2023 Q3):</h4>
+    <p>ECB raises rates, Swiss doesn't → Swiss franc depreciates → NX↑ → IS right → Swiss output AND rates increase.</p>
+
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Forgetting the exchange rate channel (IS also shifts, not just MP!)<br>
+      ❌ Not tracing the spillover to foreign countries (one country's depreciation is another's appreciation)<br>
+      ❌ Saying foreign rate changes don't affect your economy (they do, through IRP → exchange rate → NX)
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture7.html#mp-shifts">MP Shifts (L7)</a>
+      <a href="lecture9.html#irp">IRP</a>
+      <a href="lecture9.html#exchange-effects">Exchange Rate Effects</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture8.html#dynamics">AD-IA-LR in Open Economy (L8)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2025.html#q18">2025 Q18: Contractionary open economy</a>
+      <a href="exam2024.html#q9">2024 Q9: Spillovers</a>
+      <a href="exam2023.html#q3">2023 Q3: ECB/Swiss</a>
+    </div>
+  </div>
+
+  <!-- ======== FIXED RATE ======== -->
+  <div class="concept-card" id="fixed-rate">
+    <h3>🔒 Fixed Exchange Rate</h3>
+    <p>Under a peg, the CB MUST match the foreign interest rate to maintain the exchange rate.</p>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> A fixed exchange rate is like handcuffing your monetary policy to another country's. If the US raises rates, you MUST raise yours too (or your currency will depreciate and break the peg). You've traded monetary independence for exchange rate stability — great for trade predictability, terrible for responding to domestic shocks.
+    </div>
+
+    <div class="example-box"><div class="label">📝 Panama/Qatar (2023 Q6, 2022 Q18)</div>
+      Fed raises r* → To maintain peg, Panama/Qatar must also raise r → higher domestic rates → investment falls → <strong>recession</strong>.<br>
+      The country has NO choice — raise rates or break the peg.
+    </div>
+    <div class="example-box"><div class="label">📝 Argentina (2022 Q8)</div>
+      Fixed rate → could increase OR decrease debt sustainability depending on effects on inflation/growth (increase) or competitiveness/money printing ability (decrease).
+    </div>
+
+    <div class="why-matters">
+      <strong>Why this matters:</strong> This is the "impossible trinity" — you can't have all three of: fixed exchange rate, free capital flows, AND independent monetary policy. Countries like Panama and Qatar chose the peg, which means they import US monetary policy whether it's appropriate for their economy or not.
+    </div>
+
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Saying a country with a peg can run independent monetary policy (it can't!)<br>
+      ❌ Forgetting that pegged countries must match the anchor country's rate changes<br>
+      ❌ Saying fixed rates are unambiguously good or bad for debt sustainability (it depends)
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture9.html#irp">IRP</a>
+      <a href="lecture9.html#policy-table">Policy Table</a>
+      <a href="lecture3.html#currency-tools">Currency Tools (L3)</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture10.html#greek-crisis">Greek Crisis (L10)</a>
+      <a href="lecture10.html#debt-formula">Debt Sustainability (L10)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2023.html#q6">2023 Q6: Panama fixed rate</a>
+      <a href="exam2022.html#q18">2022 Q18: Qatar fixed rate</a>
+    </div>
+  </div>
+</div>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0})">↑</button>
+<script>window.addEventListener('scroll',()=>{const p=document.documentElement.scrollTop/(document.documentElement.scrollHeight-window.innerHeight)*100;document.getElementById('progressBar').style.width=p+'%';document.getElementById('backToTop').classList.toggle('show',window.scrollY>300);});</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="analytics-events.js"></script>
+</body></html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L12: Climate Change — MBA 201B</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav"><div class="nav-inner"><a href="index.html" class="nav-brand">📊 MBA 201B</a><div class="nav-links"><a href="lecture1.html">L1</a><a href="lecture2.html">L2</a><a href="lecture3.html">L3</a><a href="lecture4.html">L4</a><a href="lecture5.html">L5</a><a href="lecture6.html">L6</a><a href="lecture7.html">L7</a><a href="lecture8.html">L8</a><a href="lecture9.html">L9</a><a href="lecture10.html">L10</a><a href="lecture11.html">L11</a><a href="lecture12.html" class="active">L12</a><span class="sep">|</span><a href="exam2022.html">2022</a><a href="exam2023.html">2023</a><a href="exam2024.html">2024</a><a href="exam2025.html">2025</a><span class="sep">|</span><a href="formulas.html">📐</a><a href="traps.html">⚠️</a></div></div></nav>
+<div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Lecture 12</div>
+<div class="container">
+  <div class="page-header">
+    <h1>Lecture 12: Climate Change</h1>
+    <p class="subtitle">Social Cost of Carbon, carbon taxes, cap-and-trade, CBAM</p>
+  </div>
+
+  <div class="prerequisites"><h3>🔗 Prerequisites</h3><ul>
+    <li><a href="lecture11.html#tariff-effects">L11: Tariff Effects</a> — CBAM is essentially a carbon-based tariff</li>
+    <li><a href="lecture11.html#large-tariff">L11: Large Economy Tariffs</a> — EU's market power in CBAM</li>
+    <li><a href="lecture1.html#gdp-basics">L1: GDP Basics</a> — output effects of climate policy</li>
+  </ul></div>
+
+  <div class="objectives"><h3>🎯 Learning Objectives</h3><ul>
+    <li>Define the Social Cost of Carbon (SCC) and its policy implications</li>
+    <li>Compare carbon taxes and cap-and-trade mechanisms</li>
+    <li>Understand CBAM and carbon leakage prevention</li>
+    <li>Analyze how higher SCC changes optimal policy</li>
+  </ul></div>
+
+  <!-- ======== SCC ======== -->
+  <div class="concept-card" id="scc">
+    <h3>🌡️ Social Cost of Carbon (SCC)</h3>
+    <p>SCC = <strong>Present value of total future societal cost of producing one additional ton of carbon today</strong>.</p>
+    <p>NOT: deadweight losses from taxes, lost profits, or carbon leakage emissions.</p>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> If you litter a piece of plastic, the "social cost" includes the cleanup, the harm to wildlife, the visual pollution, and the microplastic contamination — all in present value terms. SCC does the same for carbon: one ton emitted today will cause X dollars of total future damage (sea level rise, extreme weather, crop failures, health costs). The SCC puts a single dollar number on that total future damage.
+    </div>
+
+    <div class="why-matters">
+      <strong>Why this matters:</strong> The SCC is THE number that drives climate policy. Set the carbon tax at SCC → firms internalize the externality → efficient pollution level. If the SCC is estimated higher, every climate policy gets stricter. It's the bridge between climate science and economics.
+    </div>
+
+    <h4>Policy implications of higher SCC:</h4>
+    <ul>
+      <li>↓ Decrease number of emission permits (stricter cap)</li>
+      <li>↑ Increase CBAM tariff (higher border tax)</li>
+      <li>↑ Higher carbon tax rate</li>
+    </ul>
+
+    <div class="example-box"><div class="label">📝 Step-by-Step: "Higher SCC" Questions</div>
+      1. Higher SCC = each ton of carbon does MORE damage<br>
+      2. Therefore, optimal policy is STRICTER<br>
+      3. Carbon tax → should be HIGHER<br>
+      4. Cap-and-trade → should have FEWER permits (lower cap)<br>
+      5. CBAM → should have HIGHER tariff<br>
+      All three tools get tightened when SCC rises.
+    </div>
+
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Defining SCC as "deadweight loss from carbon taxes" (SCC is the damage from emissions, not from policy)<br>
+      ❌ Saying higher SCC means we should INCREASE permits (it means fewer — stricter cap)<br>
+      ❌ Confusing SCC with the carbon tax rate (SCC informs what the tax SHOULD be)
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture11.html#tariff-effects">Tariff Concepts (L11)</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture12.html#carbon-tax">Carbon Tax</a>
+      <a href="lecture12.html#cap-trade">Cap-and-Trade</a>
+      <a href="lecture12.html#cbam">CBAM</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2025.html#q17">2025 Q17: SCC definition</a>
+      <a href="exam2023.html#q15">2023 Q15: Higher SCC implications</a>
+    </div>
+  </div>
+
+  <!-- ======== CARBON TAX ======== -->
+  <div class="concept-card" id="carbon-tax">
+    <h3>💰 Carbon Tax</h3>
+    <ul>
+      <li>Sets a PRICE on carbon emissions</li>
+      <li>Incentivizes firms to adopt cleaner technology (reduce emissions = pay less tax)</li>
+      <li>Could decrease output of carbon-intensive firms</li>
+    </ul>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> A carbon tax is like charging for littering. If every piece of garbage costs you $10, you'll produce less garbage. Similarly, if every ton of CO₂ costs $40, firms will invest in cleaner processes to avoid paying. The "right" tax rate equals the SCC — that way, firms only pollute when the value of production exceeds the social damage.
+    </div>
+
+    <div class="example-box"><div class="label">📝 Tesla Example (2024 Q14)</div>
+      30M tons for 1M cars = 30 tons/car.<br>
+      At $40/permit: 30 × $40 = <strong>$1,200 per car</strong>.
+    </div>
+
+    <div class="example-box"><div class="label">📝 Carbon Tax vs Cap-and-Trade</div>
+      <strong>Carbon tax:</strong> Fixes the PRICE, quantity of emissions adjusts<br>
+      <strong>Cap-and-trade:</strong> Fixes the QUANTITY, price of permits adjusts<br>
+      Both incentivize clean tech. The choice depends on whether you want certainty about price (tax) or quantity (cap).
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture12.html#scc">SCC</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture12.html#cap-trade">Cap-and-Trade</a>
+      <a href="lecture12.html#cbam">CBAM</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2024.html#q14">2024 Q14: Tesla/cap-trade</a>
+    </div>
+  </div>
+
+  <!-- ======== CAP AND TRADE ======== -->
+  <div class="concept-card" id="cap-trade">
+    <h3>📊 Cap-and-Trade</h3>
+    <p>Sets a QUANTITY limit on total emissions. Firms buy/sell permits.</p>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> Imagine the government says "only 100 fishing permits for this lake." If you catch fish efficiently, you don't need all your permits — sell extras to less efficient fishers. The total catch is capped, but the permits flow to whoever values them most. Same with carbon permits — total emissions are fixed, and the market determines who gets to emit.
+    </div>
+
+    <ul>
+      <li>✅ INCENTIVIZES clean tech (emit less = sell extra permits or buy fewer)</li>
+      <li>✅ Total emissions capped regardless of economic conditions</li>
+      <li>❌ "Cap-and-trade disincentivizes clean tech" = <strong>FALSE</strong></li>
+    </ul>
+
+    <div class="why-matters">
+      <strong>Why this matters:</strong> Cap-and-trade is the EU's primary climate tool (EU ETS). Understanding that it DOES incentivize clean tech — contrary to the common misconception — is crucial. Clean firms can sell unused permits, creating a financial reward for reducing emissions.
+    </div>
+
+    <div class="warning-box"><div class="label">⚠️ Critical Trap</div>
+      Cap-and-trade does NOT disincentivize clean technology — it's the opposite! Cleaner firms save money on permits AND can sell extras. The exam will have "disincentivizes clean tech" as a tempting wrong answer.
+    </div>
+
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Saying cap-and-trade disincentivizes clean tech (it INCENTIVIZES it — sell unused permits)<br>
+      ❌ Confusing "cap" (total quantity limit) with "trade" (who gets to emit within the cap)<br>
+      ❌ Forgetting that under cap-and-trade, the PRICE adjusts (unlike a carbon tax where price is fixed)
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture12.html#scc">SCC</a>
+      <a href="lecture12.html#carbon-tax">Carbon Tax</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture12.html#cbam">CBAM</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2024.html#q14">2024 Q14: Tesla/cap-trade</a>
+    </div>
+  </div>
+
+  <!-- ======== CBAM ======== -->
+  <div class="concept-card" id="cbam">
+    <h3>🌍 Carbon Border Adjustment Mechanism (CBAM)</h3>
+    <p>EU's CBAM taxes imports based on their carbon content to prevent "carbon leakage" (firms moving to countries with lax rules).</p>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> Imagine the EU passes strict pollution rules for factories. Without CBAM, a factory could just move to a country with no rules, produce there, and sell back to the EU — "leaking" carbon abroad while the product still enters the EU. CBAM is like saying: "Fine, produce wherever you want, but when your product enters the EU, you pay a tax equal to what you WOULD have paid if you produced here." It closes the loophole.
+    </div>
+
+    <ul>
+      <li>✅ CBAM DOES impact firms moving production to lenient countries (that's its whole purpose!)</li>
+      <li>✅ Could lead to trade wars</li>
+      <li>✅ Steel exporters most affected</li>
+      <li>✅ Hard to accurately measure carbon content of imports</li>
+    </ul>
+
+    <div class="why-matters">
+      <strong>Why this matters:</strong> CBAM is one of the most important climate policies being implemented right now. It bridges trade policy and climate policy — essentially a "carbon tariff." Understanding it requires combining your knowledge of tariffs (L11) with climate externalities (L12).
+    </div>
+
+    <div class="warning-box"><div class="label">⚠️ Trap</div>
+      "CBAM doesn't impact EU firms moving production to lenient countries" = <strong>FALSE</strong>. That's literally what CBAM is designed to prevent. If anything, CBAM removes the incentive to relocate by equalizing carbon costs.
+    </div>
+
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Saying CBAM doesn't affect firms moving to lenient countries (it's designed to prevent exactly this)<br>
+      ❌ Forgetting the measurement challenge (how do you know the carbon content of an imported widget?)<br>
+      ❌ Not recognizing CBAM as a form of tariff that could trigger trade retaliation
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture11.html#tariff-effects">Tariff Basics (L11)</a>
+      <a href="lecture11.html#large-tariff">Large Economy Tariffs (L11)</a>
+      <a href="lecture12.html#scc">SCC</a>
+      <a href="lecture12.html#cap-trade">Cap-and-Trade</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2024.html#q16">2024 Q16: CBAM</a>
+      <a href="exam2023.html#q15">2023 Q15: Higher SCC → CBAM</a>
+    </div>
+  </div>
+</div>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0})">↑</button>
+<script>window.addEventListener('scroll',()=>{const p=document.documentElement.scrollTop/(document.documentElement.scrollHeight-window.innerHeight)*100;document.getElementById('progressBar').style.width=p+'%';document.getElementById('backToTop').classList.toggle('show',window.scrollY>300);});</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="analytics-events.js"></script>
+</body></html>

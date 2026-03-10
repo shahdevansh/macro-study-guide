@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L5: Labor I — Basics & Unemployment — MBA 201B</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav"><div class="nav-inner"><a href="index.html" class="nav-brand">📊 MBA 201B</a><div class="nav-links"><a href="lecture1.html">L1</a><a href="lecture2.html">L2</a><a href="lecture3.html">L3</a><a href="lecture4.html">L4</a><a href="lecture5.html" class="active">L5</a><a href="lecture6.html">L6</a><a href="lecture7.html">L7</a><a href="lecture8.html">L8</a><a href="lecture9.html">L9</a><a href="lecture10.html">L10</a><a href="lecture11.html">L11</a><a href="lecture12.html">L12</a><span class="sep">|</span><a href="exam2022.html">2022</a><a href="exam2023.html">2023</a><a href="exam2024.html">2024</a><a href="exam2025.html">2025</a><span class="sep">|</span><a href="formulas.html">📐</a><a href="traps.html">⚠️</a></div></div></nav>
+<div class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Lecture 5</div>
+<div class="container">
+  <div class="page-header">
+    <h1>Lecture 5: Labor I — Basics & Unemployment</h1>
+    <p class="subtitle">Steady-state unemployment, types of unemployment, labor supply/demand, minimum wage</p>
+  </div>
+
+  <div class="prerequisites"><h3>🔗 Prerequisites</h3><ul>
+    <li><a href="lecture4.html#solow">L4: Solow Model</a> — labor (L) as a factor of production</li>
+    <li><a href="lecture4.html#tfp">L4: TFP & Talent Allocation</a> — how labor quality affects productivity</li>
+    <li><a href="lecture1.html#gdp-basics">L1: GDP Basics</a> — output depends on labor input</li>
+  </ul></div>
+
+  <div class="objectives"><h3>🎯 Learning Objectives</h3><ul>
+    <li>Calculate steady-state unemployment from separation and finding rates</li>
+    <li>Distinguish frictional, structural, and cyclical unemployment</li>
+    <li>Analyze labor supply and demand shifts</li>
+    <li>Understand monopsony and minimum wage effects</li>
+  </ul></div>
+
+  <!-- ======== STEADY STATE ======== -->
+  <div class="concept-card" id="steady-state">
+    <h3>⚖️ Steady-State Unemployment</h3>
+    <div class="formula-box"><span class="label">Steady-State Unemployment Rate</span>U/LF = s / (s + f)
+<br>where s = separation rate, f = job-finding rate
+<br>Employment Rate = 1 − U/LF</div>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> Imagine a bathtub. Water flows IN (job separations — people losing/leaving jobs) at rate s, and drains OUT (job finding — unemployed getting hired) at rate f. The steady-state water level (unemployment) is where inflow = outflow. More drain (higher f) = lower water level. More faucet (higher s) = higher water level.
+    </div>
+
+    <div class="example-box"><div class="label">📝 Worked Example (2025 Q2)</div>
+      s = 5% = 0.05, f = 45% = 0.45.<br>
+      U/LF = 0.05 / (0.05 + 0.45) = 0.05/0.50 = 10%<br>
+      Employment rate = 100% − 10% = <strong>90%</strong>
+    </div>
+    <div class="warning-box"><div class="label">⚠️ Trap</div>
+      s + f = 0.05 + 0.45 = 0.50. Don't forget to add them! And check: does the question ask for EMPLOYMENT rate or UNEMPLOYMENT rate? They're complements.
+    </div>
+
+    <div class="example-box"><div class="label">📝 Step-by-Step: Solving These Problems</div>
+      1. Identify s (separation rate) and f (job-finding rate)<br>
+      2. Calculate U/LF = s/(s+f)<br>
+      3. If asked for employment rate: subtract from 1 (or 100%)<br>
+      4. Double-check: does s + f make sense as a denominator?
+    </div>
+
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Calculating f/(s+f) instead of s/(s+f) for unemployment rate<br>
+      ❌ Answering with unemployment rate when question asks for employment rate (or vice versa)<br>
+      ❌ Forgetting to convert percentages to decimals before calculating
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture4.html#solow">Solow Model — Labor (L4)</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture5.html#unemployment-types">Types of Unemployment</a>
+      <a href="lecture8.html#dynamics">AD-IA-LR — potential output (L8)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2025.html#q2">2025 Q2: Steady-state employment rate</a>
+    </div>
+  </div>
+
+  <!-- ======== UNEMPLOYMENT TYPES ======== -->
+  <div class="concept-card" id="unemployment-types">
+    <h3>📋 Types of Unemployment</h3>
+    <table>
+      <tr><th>Type</th><th>Cause</th><th>Examples</th></tr>
+      <tr><td><strong>Frictional</strong></td><td>Time to match workers & jobs</td><td>Job search, relocation</td></tr>
+      <tr><td><strong>Structural</strong></td><td>Skills mismatch, regulations</td><td>Tech change, rigid wages</td></tr>
+      <tr><td><strong>Cyclical</strong></td><td>Business cycle downturns</td><td>Recessions</td></tr>
+    </table>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> <strong>Frictional</strong> = you're between Uber rides (temporary, you'll get a match soon). <strong>Structural</strong> = you're a horse carriage driver when everyone switched to cars (your skills don't match demand). <strong>Cyclical</strong> = the whole Uber app crashed (economy-wide downturn, everyone is affected).
+    </div>
+
+    <ul>
+      <li><strong>Short-term work programs</strong> (Italy) → ↓ frictional (firms don't fire, workers don't search)</li>
+      <li><strong>Railway reducing migration costs</strong> → ↓ frictional (better matching)</li>
+      <li><strong>Severance mandates</strong> (France) → ambiguous (less firing but also less hiring)</li>
+    </ul>
+
+    <div class="why-matters">
+      <strong>Why this matters:</strong> The right policy depends on the TYPE of unemployment. For frictional: improve job matching (online platforms, relocation subsidies). For structural: retraining programs. For cyclical: stimulus. Using the wrong tool is like prescribing allergy meds for a broken leg.
+    </div>
+
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Calling all unemployment "structural" — frictional unemployment is NORMAL and healthy<br>
+      ❌ Saying severance mandates clearly reduce unemployment — they reduce FIRING but also HIRING<br>
+      ❌ Forgetting that policies affecting the separation rate (s) or finding rate (f) change steady-state unemployment
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture5.html#steady-state">Steady-State Unemployment</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture6.html#college-premium">Inequality & Wage Premium (L6)</a>
+      <a href="lecture7.html#recession-def">Recessions (L7)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2023.html#q11">2023 Q11: Frictional unemployment</a>
+      <a href="exam2022.html#q4">2022 Q4: Short-term work programs</a>
+      <a href="exam2022.html#q5">2022 Q5: Severance/friction</a>
+    </div>
+  </div>
+
+  <!-- ======== LABOR SUPPLY ======== -->
+  <div class="concept-card" id="labor-supply">
+    <h3>📊 Labor Supply & Demand</h3>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> The labor market works like any market: firms demand labor (downward-sloping), workers supply it (upward-sloping). But unlike apple markets, the "price" is the wage rate. Anything that changes the COST of hiring shifts demand; anything that changes workers' WILLINGNESS to work shifts supply.
+    </div>
+
+    <ul>
+      <li><strong>Payroll tax cut</strong> → ↓ cost of hiring → labor demand shifts right → ↑ employment</li>
+      <li><strong>Early retirement policy</strong> → labor supply shifts left → ↓ employment, ↑ wages</li>
+      <li><strong>Railway to isolated regions</strong> → ↑ labor supply there → ↓ wages in those regions</li>
+    </ul>
+
+    <div class="example-box"><div class="label">📝 Step-by-Step: Analyzing Labor Market Shocks</div>
+      1. Identify: Is this a DEMAND or SUPPLY shift?<br>
+      2. Demand shifts: changes in cost of hiring (taxes, regulations) or productivity<br>
+      3. Supply shifts: changes in worker availability (demographics, policy, migration)<br>
+      4. Shift the appropriate curve and find new equilibrium (wage, employment)
+    </div>
+
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Confusing supply and demand shifts — payroll tax affects FIRMS (demand), not workers (supply)<br>
+      ❌ Forgetting that a supply shift left means HIGHER wages (less labor available)<br>
+      ❌ Not specifying whether wage or employment (or both) change
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture4.html#solow">Solow Model — L factor (L4)</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture5.html#min-wage">Minimum Wage & Monopsony</a>
+      <a href="lecture6.html#college-premium">College Wage Premium (L6)</a>
+      <a href="lecture6.html#china-shock">China Shock (L6)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2023.html#q8">2023 Q8: Labor supply</a>
+      <a href="exam2022.html#q2">2022 Q2: Payroll tax</a>
+    </div>
+  </div>
+
+  <!-- ======== LF PARTICIPATION ======== -->
+  <div class="concept-card" id="lf-participation">
+    <h3>👥 Labor Force Participation</h3>
+    <p>LF participation = (Employed + Unemployed) / Working-age population</p>
+    <p><strong>Discouraged workers</strong> leave the labor force entirely → LF participation falls. Their exit can make unemployment rate ambiguous (fewer people in denominator).</p>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> The unemployment rate only counts people actively looking for work. If you give up looking (discouraged worker), you leave the labor force entirely — you're not counted as "unemployed." It's like dropping out of a class: your GPA doesn't get worse, but you didn't actually succeed either.
+    </div>
+
+    <div class="example-box"><div class="label">📝 AI & Labor (2024 Q10)</div>
+      AI lowers demand for low-skill (20%) and high-skill (10%), discourages young adults from searching.<br>
+      → LF participation: <strong>definitely lower</strong> (discouraged workers exit)<br>
+      → Unemployment: <strong>ambiguous</strong> (fewer jobs but also fewer searchers)
+    </div>
+
+    <div class="why-matters">
+      <strong>Why this matters:</strong> The headline unemployment rate can be misleading. If it drops because discouraged workers left the labor force (not because they got jobs), the economy isn't actually improving. LF participation gives a more complete picture.
+    </div>
+
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Saying unemployment "definitely rises" when workers leave the labor force — it's ambiguous!<br>
+      ❌ Confusing labor force participation with employment rate<br>
+      ❌ Forgetting that discouraged workers reduce BOTH numerator and denominator of unemployment rate
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture5.html#labor-supply">Labor Supply & Demand</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture6.html#covid-wages">COVID Wage Dynamics (L6)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2024.html#q10">2024 Q10: AI & labor force participation</a>
+    </div>
+  </div>
+
+  <!-- ======== MIN WAGE ======== -->
+  <div class="concept-card" id="min-wage">
+    <h3>💰 Minimum Wage & Monopsony</h3>
+    <p><strong>Card-Krueger study</strong>: Minimum wage increase → no employment decline. Why?</p>
+
+    <div class="analogy-box">
+      <strong>Think of it like…</strong> In a competitive market, a price floor (min wage) causes surplus (unemployment). But monopsony is like a company town with ONE employer — they deliberately pay BELOW the market rate because workers have no alternative. Raising the minimum wage just forces them closer to the fair rate, so employment doesn't fall (and may even rise).
+    </div>
+
+    <p><strong>Monopsony power</strong>: When few employers exist, they set wages below competitive level. A minimum wage increase can move wages closer to the competitive equilibrium, increasing employment.</p>
+    <ul>
+      <li>Rural areas → fewer employers → more monopsony → min wage can increase employment</li>
+      <li>Germany 2015: rural areas saw employment increases (more monopsony than urban)</li>
+    </ul>
+
+    <div class="why-matters">
+      <strong>Why this matters:</strong> This is one of the most famous results in labor economics. It overturned the simple supply-demand prediction that minimum wages always reduce employment. The key insight: market structure matters. Monopsony is more common than textbooks suggest — think Amazon in small towns, hospital chains, etc.
+    </div>
+
+    <div class="example-box"><div class="label">📝 Common Mistakes</div>
+      ❌ Saying minimum wage ALWAYS reduces employment (only in perfectly competitive markets)<br>
+      ❌ Forgetting the monopsony explanation — this is THE key insight<br>
+      ❌ Claiming min wage always INCREASES employment (it depends on market structure)<br>
+      ❌ Not connecting monopsony to rural areas (fewer employers = more monopsony power)
+    </div>
+
+    <div class="concept-chain">
+      <span class="chain-label">Builds on:</span>
+      <a href="lecture5.html#labor-supply">Labor Supply & Demand</a>
+      <span class="chain-label">Leads to:</span>
+      <a href="lecture6.html#college-premium">Wage Inequality (L6)</a>
+    </div>
+
+    <div class="practice-links">
+      <h4>📝 Practice This Concept</h4>
+      <a href="exam2025.html#q21">2025 Q21: Card-Krueger monopsony</a>
+      <a href="exam2022.html#q22">2022 Q22: Min wage monopsony</a>
+    </div>
+  </div>
+</div>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0})">↑</button>
+<script>window.addEventListener('scroll',()=>{const p=document.documentElement.scrollTop/(document.documentElement.scrollHeight-window.innerHeight)*100;document.getElementById('progressBar').style.width=p+'%';document.getElementById('backToTop').classList.toggle('show',window.scrollY>300);});</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="analytics-events.js"></script>
+</body></html>
